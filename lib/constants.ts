@@ -1,12 +1,11 @@
-// All site copy lives here. Keep claims to what exists today: a clickable demo
-// with made-up data, no customers, and no live AI or Procore connection yet.
+// Site copy and data. Keep claims to what exists today: a clickable demo with
+// made-up data, no customers, no live AI, no PDF reading, and nothing tested on a real job.
 
 export const COMPANY = {
   name: 'RoseraOps',
-  domain: 'roseraops.com',
   email: 'roseraops@gmail.com',
   pitch:
-    'RoseraOps chases every material and submittal on a construction job and tells the project manager only what needs a decision.',
+    'RoseraOps turns the spreadsheets, invoices and PDFs a project manager already has into one clear list of what needs a decision today.',
 };
 
 export const DEMO_URL = '/demo/index.html';
@@ -14,15 +13,22 @@ export const DEMO_URL = '/demo/index.html';
 export const MAILTO = `mailto:${COMPANY.email}?subject=${encodeURIComponent(
   'Try RoseraOps on one job',
 )}&body=${encodeURIComponent(
-  'Company and trade:\nNumber of active jobs:\nHow you track materials and submittals today:\n',
+  'Company and trade:\nNumber of active jobs:\nHow you track materials, submittals and invoices today:\n',
 )}`;
 
-export const NAV_LINKS = [
-  { label: 'The problem', href: '#problem' },
-  { label: 'How it works', href: '#how' },
-  { label: 'With Procore', href: '#procore' },
-  { label: 'Founder', href: '#founder' },
-  { label: 'Contact', href: '#contact' },
+export const PAGES = [
+  { href: '/', label: 'The idea', short: 'Idea' },
+  { href: '/how-it-helps/', label: 'How it helps', short: 'How it helps' },
+  { href: '/research/', label: 'Market research', short: 'Research' },
+  { href: '/about/', label: 'About us', short: 'About us' },
+];
+
+export const FILES = [
+  { type: 'Excel', name: 'Material tracker' },
+  { type: 'SAP export', name: 'Purchase orders' },
+  { type: 'PDF', name: 'Supplier invoice' },
+  { type: 'PDF', name: 'Packing slip' },
+  { type: 'CSV', name: 'Submittal log' },
 ];
 
 export type Flag = {
@@ -42,14 +48,14 @@ export const FLAGS: Flag[] = [
   {
     id: 'jbox',
     name: 'Junction boxes, 12 inch',
-    problem: '180 of 250 received',
+    problem: 'Billed for 250, received 180',
     needed: 'Jan 22',
     supplier: 'Oakridge Cable',
     who: 'Sam',
-    found: 'The packing slip says 180 shipped. The order says 250.',
-    source: 'Packing slip, January 8, and order PO-1044',
+    found: 'The invoice bills for all 250. The packing slip shows 180.',
+    source: 'Invoice PDF, packing slip and order PO-1044',
     draft:
-      'Hi Sam, we received 180 of 250 junction boxes on PO-1044. When will the other 70 arrive? We need them on site by Jan 22.',
+      'Hi Sam, your invoice for PO-1044 bills 250 junction boxes, and we received 180. When will the other 70 arrive, and can you correct the invoice?',
   },
   {
     id: 'gen',
@@ -89,18 +95,18 @@ export const FLAGS: Flag[] = [
   },
 ];
 
-export const PROBLEM_ROWS = [
+export const BEFORE_AFTER = [
   {
     today: 'Export purchasing data and filter it line by line',
-    after: 'Drop in the export and see late, missing and short items',
+    after: 'Drop in the file and see late, missing and short items',
+  },
+  {
+    today: 'Check each invoice against the order and the packing slip',
+    after: 'See only the invoices that do not match what arrived',
   },
   {
     today: 'Keep a second submittal log, because "Open" does not say who must act',
-    after: 'See whose court each submittal is in, and for how long',
-  },
-  {
-    today: 'Match packing slips to orders by hand',
-    after: 'See what arrived, what is partial and what is still owed',
+    after: 'See who has each submittal, and for how long',
   },
   {
     today: 'Write a separate email to everyone holding something up',
@@ -141,28 +147,16 @@ export const SAMPLE_JOB: { name: string; flag?: string }[] = [
 ];
 
 export const STEPS = [
-  {
-    title: 'Upload two files',
-    body: 'The purchasing export and the submittal log from Procore.',
-  },
-  {
-    title: 'It matches them',
-    body: 'By item, order and submittal number. It asks about anything it cannot match.',
-  },
-  {
-    title: 'It checks every date',
-    body: 'Each item is compared with the day it is needed on site.',
-  },
-  {
-    title: 'You decide the exceptions',
-    body: 'Problems go to one short list, each with a drafted email and its source.',
-  },
+  { title: 'Drop in your files', body: 'Spreadsheets, SAP exports, invoices, packing slips and logs.' },
+  { title: 'It connects them', body: 'By item, order and submittal number. It asks when something does not match.' },
+  { title: 'It checks the job', body: 'Dates, quantities, approvals and amounts, against the day each item is needed.' },
+  { title: 'You make the calls', body: 'One short list, each item with its source and a drafted email.' },
 ];
 
 export const AI_HANDLES = [
-  'Reading supplier replies and packing slips',
+  'Reading invoices, packing slips and replies',
   'Updating dates, quantities and status',
-  'Filing each email with the right item',
+  'Filing each document with the right item',
   'Drafting follow-ups and the weekly report',
 ];
 
@@ -170,36 +164,119 @@ export const YOU_DECIDE = [
   'Any date later than the day you need it',
   'Any change to price, quantity or product',
   'A supplier who has ignored two follow-ups',
-  'Any reply the AI is unsure about',
+  'Anything the AI is unsure about',
 ];
 
-export const DATA_FACTS = [
+// Published by each company, checked December 26, 2026.
+export const PLATFORMS = [
   {
-    title: 'Starts with exported files',
-    body: 'A first job needs no Procore login. You choose which files to share.',
+    name: 'Procore',
+    what: 'Submittals',
+    formats: 'Excel, CSV, PDF',
+    url: 'https://support.procore.com/faq/which-file-formats-are-supported-when-exporting-a-projects-submittals',
   },
   {
-    title: 'Nothing sends without you',
-    body: 'A person approves every outgoing email at the start.',
+    name: 'Trimble ProjectSight',
+    what: 'Submittals',
+    formats: 'Excel',
+    url: 'https://prod.projectsightapp.trimble.com/Web/Web%20Help/en/Content/Online_Help/Records/Document_Control/Submittals.htm',
   },
   {
-    title: 'Every flag shows its source',
-    body: 'Open the row, slip or email behind it and check for yourself.',
+    name: 'Clearstory',
+    what: 'Change order requests',
+    formats: 'Excel, CSV, PDF',
+    url: 'https://knowledge.clearstory.build/how-to-export-your-cor-log',
   },
   {
-    title: 'What we do not have yet',
-    body: 'A direct Procore connection or a security certification. If you need either, tell us first.',
+    name: 'Autodesk Build',
+    what: 'Submittals',
+    formats: 'Excel, PDF',
+    url: 'https://help.autodesk.com/cloudhelp/ENU/Build-Submittals/files/work-submittals/Export_Submittals.html',
   },
+  {
+    name: 'Oracle Submittal Exchange',
+    what: 'Submittal logs',
+    formats: 'Excel',
+    url: 'https://docs.oracle.com/en/industries/construction-engineering/primavera-submittal-exchange/design-user-guide/exportinglogdata.html',
+  },
+  { name: 'SAP', what: 'Purchase orders and invoices', formats: 'Spreadsheet, PDF' },
 ];
 
 export const NEXT_UP = [
-  { title: 'Cost', body: 'Compare quotes, orders and invoices, and flag what does not match.' },
+  { title: 'Cost', body: 'Track quotes, change orders and budget against what was bought.' },
   { title: 'Contracts', body: 'List deadlines and duties, and flag notice dates before they pass.' },
   { title: 'Drawings', body: 'Compare revisions, and flag changes that affect something already ordered.' },
 ];
 
+export const SOURCES = {
+  fmi: {
+    label: 'PlanGrid and FMI, 2018, 599 construction leaders',
+    url: 'https://www.autodesk.com/blogs/construction/survey-plangrid-fmi/',
+  },
+  dodge: {
+    label: 'Dodge Data & Analytics for Procore, 2022, 537 specialty contractors',
+    url: 'https://mkt-cdn.procore.com/downloads/reports/top-business-issues-SCs.pdf',
+  },
+  agc: {
+    label: 'Associated General Contractors of America, 2026, 1,830 responses',
+    url: 'https://www.agc.org/sites/default/files/users/user21902/2026%20Workforce%20Survey%20Analysis%20(4).pdf',
+  },
+  dpr: {
+    label: 'DPR Construction, October 2026 forecast',
+    url: 'https://www.dpr.com/view/q4-2026-market-conditions-report',
+  },
+  changeOrders: {
+    label: 'Clearstory and Dodge Construction Network, 2026',
+    url: 'https://www.clearstory.build/construction-blog/2026-sc-change-order-report',
+  },
+  spending: {
+    label: 'U.S. Census Bureau, October 2026 estimate',
+    url: 'https://www.census.gov/construction/c30/current/index.html',
+  },
+  bls: {
+    label: 'U.S. Bureau of Labor Statistics, 2025',
+    url: 'https://www.bls.gov/ooh/management/construction-managers.htm',
+  },
+  census: {
+    label: 'Worked out from U.S. Census Bureau 2023 figures, published by Optracs',
+    url: 'https://optracs.com/research/',
+  },
+};
+
+// PlanGrid and FMI, 2018: more than 14 hours a week per person in total.
+export const LOST_HOURS = [
+  { label: 'Looking for project data', hours: 5.5, shown: '5.5' },
+  { label: 'Resolving conflicts', hours: 5, shown: 'Almost 5' },
+  { label: 'Fixing mistakes and rework', hours: 4, shown: '4' },
+];
+
+// Clearstory and Dodge, 2026: average days for a specialty contractor.
+export const CHANGE_ORDER_DAYS = [
+  { label: 'to price the change', days: 22 },
+  { label: 'to get it signed', days: 26 },
+];
+
+export const BELIEFS = [
+  {
+    title: 'Prune the busywork',
+    body: 'Copying, matching and chasing should not fill a day. Software can do that part.',
+  },
+  {
+    title: 'Keep the roots visible',
+    body: 'Every flag shows the row, invoice or email it came from, so you can check it yourself.',
+  },
+  {
+    title: 'People make the calls',
+    body: 'AI prepares the work. A person decides on dates, money and products, and approves what goes out.',
+  },
+  {
+    title: 'Grow one job at a time',
+    body: 'We would rather earn trust on one real job than promise to replace everything you use.',
+  },
+];
+
 export const STAGE = [
-  { label: 'Built', body: 'A clickable demo of the full daily routine, using a made-up job.' },
+  { label: 'Built', body: 'A clickable demo of the daily routine, using a made-up job.' },
   { label: 'Now', body: 'Finding the first contractors to try it on one real job.' },
   { label: 'Not yet', body: 'Customers, revenue or measured time savings. The first jobs will measure them.' },
 ];

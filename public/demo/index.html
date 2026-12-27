@@ -1,33 +1,33 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RoseraOps tracker demo</title>
-<meta name="description" content="A clickable demo of the RoseraOps material and submittal tracker, using a made-up construction job.">
+<meta name="description" content="A clickable demo of RoseraOps, using a made-up construction job.">
 <link rel="icon" href="/icon.svg">
 <link rel="canonical" href="https://roseraops.com/demo/">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Playfair+Display:wght@600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1a17);--ink:light-dark(#10202b,#eef3f0);--mut:light-dark(#53636b,#a5b5af);--line:light-dark(#dbe2df,#2b3b36);--soft:light-dark(#f1f5f3,#172521);--grn:#14473b;--act:light-dark(#1f6553,#8fd0bb);--acti:light-dark(#fff,#0f1a17);--rose:light-dark(#a63a50,#f3a0ae);--rosebg:light-dark(#fbe9ec,#3a1d24)}
+:root{color-scheme:light dark;--bg:light-dark(#faf7f0,#14201c);--ink:light-dark(#1d2b26,#f4eeea);--mut:light-dark(#56665f,#b3beb8);--line:light-dark(#e3d9d0,#33433d);--soft:light-dark(#fff,#1c2b26);--grn:light-dark(#fbeded,#22332d);--hd:light-dark(#4a5d55,#d5dfda);--act:light-dark(#2f6f5e,#afc7b5);--acti:light-dark(#fff,#14201c);--rose:light-dark(#985252,#e9b4b4);--rosebg:light-dark(#fbeded,#40292a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 .w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
-header{background:var(--grn);color:#fff;padding-top:14px}
+header{background:var(--grn);padding-top:14px;position:relative;overflow:hidden}header .w{position:relative}.fl{position:absolute;right:max(-30px,calc(50vw - 660px));top:-46px;width:min(470px,42vw);height:auto}
 .top{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;font-size:15px}
-.brand{color:#fff;text-decoration:none;min-height:44px;display:flex;gap:9px;align-items:center;font-weight:700;font-size:18px}
-.top button{background:none;border:1px solid #ffffff66;color:#fff}
-h1{font-size:clamp(30px,4.6vw,46px);line-height:1.05;letter-spacing:-.02em;margin:26px 0 8px;font-weight:700;text-wrap:balance}
-header p{margin:0 0 20px;color:#d5e5df;max-width:68ch}
+.brand{display:flex;gap:9px;align-items:center;font-weight:700;font-size:18px}
+.top button{background:var(--bg)}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.05;letter-spacing:-.01em;margin:26px 0 8px;font-weight:700;text-wrap:balance}
+header p{margin:0 0 20px;color:var(--hd);max-width:58ch}h1{max-width:16em}
 nav{display:flex;gap:4px;overflow-x:auto}
-nav a{flex:none;color:#d5e5df;text-decoration:none;padding:11px 15px;border-radius:8px 8px 0 0;font-weight:600;min-height:44px}
+nav a{flex:none;color:var(--hd);background:color-mix(in srgb,var(--bg) 86%,transparent);text-decoration:none;padding:11px 15px;border-radius:8px 8px 0 0;font-weight:600;min-height:44px}
 nav a[aria-current]{background:var(--bg);color:var(--ink)}
 main{padding-block:24px 48px}
 h2{font-size:24px;line-height:1.2;margin:0 0 6px}h3{font-size:16px;margin:0 0 6px}
-.mut{color:var(--mut)}small{font-size:14px}
+h1,h2,.amt{font-family:"Playfair Display",Georgia,serif}.brand{color:inherit;text-decoration:none}.mut{color:var(--mut)}small{font-size:14px}
 button,select,input,textarea{font:inherit;color:inherit}
 button{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer}
 button.go{background:var(--act);color:var(--acti);border-color:var(--act)}
-:focus-visible{outline:3px solid #d9879a;outline-offset:2px}
+:focus-visible{outline:3px solid #b86f6f;outline-offset:2px}
 input,select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
 textarea{resize:vertical;line-height:1.5}
 label{font-weight:600;font-size:15px;display:block;margin-bottom:5px}
@@ -60,18 +60,20 @@ summary{cursor:pointer;padding:10px 0;font-weight:600}.who{border-bottom:1px sol
 #toast[hidden]{display:none}#toast button{background:none;color:inherit;border-color:currentColor}
 footer{border-top:1px solid var(--line);padding-block:18px 90px;font-size:14px;color:var(--mut)}
 @media(max-width:820px){.split,.two{grid-template-columns:minmax(0,1fr)}.split{gap:20px}}
-@media(max-width:600px){.tools{grid-template-columns:1fr}.bar{grid-template-columns:92px minmax(0,1fr) 56px}
+.scroll{overflow-x:auto}.raw td,.raw th{white-space:nowrap;font-size:14px;padding-right:18px}.map{display:grid;gap:8px;margin:12px 0}.map div{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr);gap:8px;border-bottom:1px solid var(--line);padding-bottom:8px}.list small{display:block}.cost{border-bottom:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px 28px}.amt{font-size:26px;font-weight:700;line-height:1.1;margin:4px 0}
+@media(max-width:600px){.fl{width:250px;right:-70px;top:-30px;opacity:.3}.cost{grid-template-columns:minmax(0,1fr)}.tools{grid-template-columns:1fr}.bar{grid-template-columns:92px minmax(0,1fr) 56px}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px}.stack td::before{content:attr(data-l);color:var(--mut)}}
 </style></head><body>
-<header><div class="w">
-<div class="top"><a class="brand" href="/" aria-label="Back to the RoseraOps website"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 17v11" stroke="#AFC7B5" stroke-width="1.6" stroke-linecap="round"/><path d="M16 24c-4 0-7-2-8-5 4-1 7 1 8 5Z" fill="#AFC7B5"/><circle cx="16" cy="11" r="7.5" fill="#FBEDED" stroke="#B86F6F" stroke-width="1.1"/><path d="M16 5.5c2.4 1.6 3.8 3.4 3.8 5.5S18.4 15 16 16.5C13.6 15 12.2 13.1 12.2 11S13.6 7.1 16 5.5Z" fill="#D8A7A7"/></svg>RoseraOps</a><span>Sample job: Harbor Point Clinic, electrical</span><button id="reset">Reset demo</button></div>
+<header><img class="fl" src="/flowers/bouquet.svg" alt="" width="640" height="640"><div class="w">
+<div class="top"><a class="brand" id="home"><img src="/flowers/bloom-4.svg" alt="" width="36" height="36">RoseraOps</a><button id="reset">Reset demo</button></div>
 <h1 id="head"></h1><p id="sub"></p>
 <nav aria-label="Views" id="nav"></nav></div></header>
 <main class="w" id="main"></main>
-<footer class="w">Demo with made-up companies, people and orders. The day is set to Monday, January 11, 2027. Nothing is emailed, and replies are read by simple rules here, not by AI.</footer>
+<footer class="w">Sample job: Harbor Point Clinic, electrical. Demo with made-up companies, people and orders. The day is set to Monday, January 11, 2027. Nothing is emailed, and replies are read by simple rules here, not by AI.</footer>
 <div id="toast" role="status" hidden><span></span><button id="undo">Undo</button></div>
 <script>{
-const $=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const $=s=>document.querySelector(s);if(location.pathname.startsWith('/demo'))$('#home').href='/';
+const E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const Y=2027,D=(m,d,y=Y)=>Date.UTC(y,m-1,d),DAY=864e5,TODAY=D(1,11);
 const F=t=>new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
 const days=n=>Math.abs(n)+(Math.abs(n)===1?' day':' days');
@@ -110,6 +112,13 @@ const seed=()=>({done:{},log:[
  I('occ','Occupancy sensors','PO-1052','Brightmoor Lighting','Priya',90,'Approved',D(2,5),D(2,24)),
  I('mtr','Digital power meters','PO-1041','Corven Switchgear','Dana',4,'Approved',D(2,9),D(2,22)),
  I('ups','Battery backup unit','PO-1055','Pellworth Power','Marcus',1,'Approved',D(2,18),D(3,4))],
+ inv:[
+ {n:'INV-2291',sup:'Oakridge Cable',who:'Sam',po:'PO-1044',item:'Junction boxes, 12 inch',qty:250,rec:180,price:18.4,order:18.4},
+ {n:'INV-2287',sup:'Oakridge Cable',who:'Sam',po:'PO-1044',item:'Conduit, 2 inch, feet',qty:3200,rec:3200,price:2.15,order:1.95},
+ {n:'INV-5518',sup:'Corven Switchgear',who:'Dana',po:'PO-1041',item:'Switchgear deposit',qty:1,rec:1,price:38500,order:38500,dup:'INV-5502'},
+ {n:'INV-5502',sup:'Corven Switchgear',who:'Dana',po:'PO-1041',item:'Switchgear deposit',qty:1,rec:1,price:38500,order:38500},
+ {n:'INV-2280',sup:'Oakridge Cable',who:'Sam',po:'PO-1038',item:'Grounding kit',qty:1,rec:1,price:1150,order:1150}],
+ crs:[{n:'CR-07',name:'Extra conduit run, level 2',who:'Theo',amt:12400,days:26,go:1},{n:'CR-09',name:'Relocate panel LP-3',who:'Theo',amt:4850,days:8}],
  chased:{},subs:[
  {n:'014',name:'Transfer switch ATS-2 drawings',who:'Marcus',co:'Pellworth Power',days:9,st:'Revise and resubmit'},
  {n:'017',name:'Fire alarm battery calculations',who:'Renee',co:'Alder Finch Engineering',days:24,st:'In review'},
@@ -137,6 +146,34 @@ const subNeeds=()=>S.subs.filter(s=>s.who==='You'||(late(s)&&!S.chased[s.who]));
 const people=()=>[...new Set(S.subs.filter(s=>late(s)&&!S.chased[s.who]).map(s=>s.who))];
 const chase=w=>{const h=S.subs.filter(s=>s.who===w).sort((a,b)=>b.days-a.days);return`Hi ${w},\n\n${h.length>1?`These ${h.length} submittals are`:'This submittal is'} with you:\n\n${h.map(s=>`${s.n}  ${s.name}, ${days(s.days)}`).join('\n')}\n\n${h.length>1?'Can you send me a return date for each one, starting with the oldest?':'Can you tell me when it will move forward?'}\n\nThanks`};
 const src=i=>`purchasing export, row ${212+S.items.indexOf(i)*7}`;
+const $$=n=>'$'+(n=Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+const inv=v=>{const t=v.qty*v.price;if(v.ok)return null;
+ if(v.dup)return{t:`Bills the same deposit as ${v.dup}`,d:t,ask:`Hi ${v.who},\n\n${v.n} looks like a second bill for the switchgear deposit on ${v.po}. We already have ${v.dup} for the same ${$$(t)}. Can you cancel ${v.n} or tell me what it covers?\n\nThanks`};
+ if(v.rec<v.qty)return{t:`Bills ${v.qty}, but ${v.rec} arrived`,d:(v.qty-v.rec)*v.price,ask:`Hi ${v.who},\n\n${v.n} bills ${v.qty} junction boxes and we received ${v.rec}. Please send a corrected invoice for ${$$(v.rec*v.price)}, and bill the rest when it ships.\n\nThanks`};
+ if(v.price>v.order)return{t:`Price is ${$$(v.price)}, the order says ${$$(v.order)}`,d:(v.price-v.order)*v.qty,ask:`Hi ${v.who},\n\n${v.n} charges ${$$(v.price)} a foot and ${v.po} says ${$$(v.order)}. Please correct the invoice to ${$$(v.qty*v.order)}, or send me the approved price change.\n\nThanks`};return null};
+const badInv=()=>S.inv.filter(inv),badCr=()=>S.crs.filter(c=>!c.ok&&(c.go||c.days>S.rules.sub)),costN=()=>badInv().length+badCr().length;
+const askCr=c=>`Hi ${c.who},\n\n${c.n}, ${c.name.toLowerCase()}, has been with you for ${days(c.days)}. The amount is ${$$(c.amt)}${c.go?' and the work has started':''}. Can you sign it this week or tell me what is missing?\n\nThanks`;
+// Reading files: every sample below goes through the same reader as a file you open.
+const KIND=[['need','Date needed on site',/need|required on|on.?site|\bros\b|install date/i],['due','Promised delivery',/promis|deliv|\beta\b|expected|ship date/i],['order','Order number',/purchas\w*\s*(doc|order)|\bpo\b|order (no|num|#)/i],['who','Who has it',/ball.?in.?court|responsib|assigned|reviewer|\bcourt\b/i],['sup','Supplier',/supplier|vendor|manufacturer/i],['wait','Days waiting',/days|aging|\bage\b/i],['qty','Quantity',/quantity|qty/i],['amt','Amount',/amount|value|total|price|cost/i],['stat','Status',/status|state/i],['item','Item',/short text|description|material|item|title|subject|name/i]];
+const csv=t=>{const sep=(t.split('\n')[0].match(/\t|;|,/)||[','])[0],R=[];let r=[],c='',q=0;for(let i=0;i<t.length;i++){const x=t[i];if(q){if(x==='"'){if(t[i+1]==='"'){c+=x;i++}else q=0}else c+=x}else if(x==='"')q=1;else if(x===sep){r.push(c);c=''}else if(x==='\n'){r.push(c);R.push(r);r=[];c=''}else if(x!=='\r')c+=x}if(c||r.length){r.push(c);R.push(r)}return R.filter(r=>r.some(c=>c.trim()))};
+const xlsx=async buf=>{const v=new DataView(buf),u=new Uint8Array(buf),T=new TextDecoder(),Z={};let e=buf.byteLength-22;while(e>=0&&v.getUint32(e,1)!==0x06054b50)e--;if(e<0)throw 0;
+ let p=v.getUint32(e+16,1);for(let n=v.getUint16(e+10,1);n--;){const L=v.getUint16(p+28,1);Z[T.decode(u.subarray(p+46,p+46+L))]={m:v.getUint16(p+10,1),s:v.getUint32(p+20,1),o:v.getUint32(p+42,1)};p+=46+L+v.getUint16(p+30,1)+v.getUint16(p+32,1)}
+ const get=async n=>{const z=Z[n];if(!z)return null;const a=z.o+30+v.getUint16(z.o+26,1)+v.getUint16(z.o+28,1),b=u.subarray(a,a+z.s);const s=z.m?await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text():T.decode(b);return new DOMParser().parseFromString(s,'text/xml')};
+ const all=(d,n)=>[...d.getElementsByTagNameNS('*',n)],ss=await get('xl/sharedStrings.xml'),st=ss?all(ss,'si').map(x=>all(x,'t').map(t=>t.textContent).join('')):[],name=Object.keys(Z).filter(n=>/^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort((a,b)=>a.match(/\d+/)-b.match(/\d+/))[0];
+ return all(await get(name),'row').slice(0,5000).map(r=>{const o=[];all(r,'c').forEach((c,i)=>{const ref=(c.getAttribute('r')||'').match(/^[A-Z]+/),x=ref?[...ref[0]].reduce((n,k)=>n*26+k.charCodeAt()-64,0)-1:i,w=all(c,'v')[0]?.textContent??'';o[x]=c.getAttribute('t')==='s'?st[+w]??'':c.getAttribute('t')==='inlineStr'?all(c,'t').map(t=>t.textContent).join(''):w});return Array.from(o,x=>x??'')}).filter(r=>r.some(c=>c.trim()))};
+const dt=s=>{s=String(s).trim();if(/^\d{5}(\.\d+)?$/.test(s))return Math.floor(+s-25569)*DAY;let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return D(+m[2],+m[3],+m[1]);m=s.match(/^(\d{1,2})[/.](\d{1,2})[/.](\d{2,4})/);return m?D(+m[1],+m[2],+m[3]<100?2000+ +m[3]:+m[3]):null};
+const mapOf=r=>{const m={};r.forEach((h,i)=>{const k=KIND.find(([k,,x])=>m[k]==null&&x.test(h));if(k)m[k[0]]=i});return m};
+const readRows=(name,R)=>{let hi=0,best=0;R.slice(0,15).forEach((r,i)=>{const n=Object.keys(mapOf(r)).length;if(n>best){best=n;hi=i}});const head=R[hi]||[],m=mapOf(head),rows=R.slice(hi+1),out=[];
+ rows.forEach((r,i)=>{const g=k=>m[k]==null?'':String(r[m[k]]??'').trim(),a=dt(g('due')),b=dt(g('need')),l=g('item')||g('order')||'Row '+(hi+i+2),w=[];
+  if(!g('item')&&!g('order'))return;if(a&&b&&a>b)w.push(`arrives ${days((a-b)/DAY)} too late`);if(m.order!=null&&!g('order'))w.push('no order number');if(m.due!=null&&!g('due')&&g('order'))w.push('no delivery date');
+  if(m.wait!=null&&+g('wait')>S.rules.sub&&!/approved|closed/i.test(g('stat')))w.push(`waiting ${days(+g('wait'))}${g('who')?' with '+g('who'):''}`);if(w.length)out.push({row:hi+i+2,l,w:w.join(', ')})});
+ return{name,head,m,rows,skip:hi,out}};
+const FILES=[
+ {id:'buy',name:'Purchasing export.xlsx',from:'Purchasing system, such as SAP',t:`Open purchase orders,,,,,\nPurchasing Document,Short Text,Vendor,Order Quantity,Delivery Date,Required on site\nPO-1041,Main switchgear MSB-1,Corven Switchgear,1,03/05/2027,02/22/2027\nPO-1044,"Junction boxes, 12 inch",Oakridge Cable,250,01/08/2027,01/22/2027\n,Surge protection devices,,8,,02/17/2027\nPO-1055,Dry-type transformer T-4,Pellworth Power,1,02/10/2027,02/16/2027`},
+ {id:'sub',name:'Submittal log.csv',from:'Contractor platform',t:`No.,Title,Ball In Court,Days Open,Status\n017,Fire alarm battery calculations,Renee,24,In review\n022,Busway seismic bracing,Renee,16,In review\n024,Lighting control drawings,Renee,5,In review\n011,Main switchgear drawings,,40,Approved`},
+ {id:'chg',name:'Change request log.xlsx',from:'Change order tool',t:`Request;Description;Amount;Assigned to;Aging;State\nCR-07;Extra conduit run, level 2;12400;Theo;26;Submitted\nCR-09;Relocate panel LP-3;4850;Theo;8;Submitted`},
+ {id:'pdf',name:'Invoice INV-2291.pdf',from:'Supplier email',pdf:1}];
+let fsel='buy',mine=null;
 const slot=k=>k.match(/^[a-z]+/)[0];
 const plan=i=>{const f=flags(i)[0],k=f&&slot(f.k),hi=`Hi ${i.who},\n\n`,n=i.name.replace(/, (feet|type).*/,'');return{
  nopo:i.sup===SHOP?{ask:`${hi}We need ${i.qty} ${n.toLowerCase()} on site by ${F(i.need)}. Can you confirm the date they will be ready?\n\nThanks`,alt:'Our shop makes these, stop flagging',note:'RoseraOps will remember this for everything from your fabrication shop.'}:{ask:`${hi}We need ${i.qty} ${n.toLowerCase()} on site by ${F(i.need)}, and I do not see a purchase order. Can you tell me when it will be placed and the expected delivery date?\n\nThanks`,alt:'I will handle the order',note:'This goes to Nadia in purchasing.'},
@@ -167,11 +204,19 @@ const V={
  <div class="acts"><button class="go" data-act="send">Approve email</button><button data-act="alt">${E(p.alt)}</button></div><small class="mut">${E(p.note)}</small></section></div>`},
 'materials'(){return`<h2>All materials</h2><div class="tools"><input id="q" type="search" placeholder="Search item, supplier or order" aria-label="Search materials" value="${E(q)}"><select id="fil" aria-label="Filter by status">${[['all','All items'],['flag','Needs you'],['ok','No action needed'],['got','Delivered']].map(([v,l])=>`<option value="${v}"${v===fil?' selected':''}>${l}</option>`).join('')}</select></div><div id="tbl"></div>`},
 'submittals'(){const c=court,L=S.subs.filter(s=>c==='all'||(c==='open'?s.who!=='Closed':s.who===c)),P=people(),names=[...new Set(S.subs.map(s=>s.who))];
- return`<h2>Whose court is it in?</h2><p class="mut">Built from the submittal log you export from Procore. Anything waiting more than ${days(S.rules.sub)} is flagged.</p>
+ return`<h2>Whose court is it in?</h2><p class="mut">Built from the submittal log your contractor platform exports. Anything waiting more than ${days(S.rules.sub)} is flagged.</p>
  <div style="max-width:280px;margin:14px 0"><label for="court">Show</label><select id="court">${[['all','All submittals'],['open','Everything open'],...names.map(n=>[n,n])].map(([v,l])=>`<option value="${v}"${v===c?' selected':''}>${l}</option>`).join('')}</select></div>
  <table class="stack"><thead><tr><th>Submittal</th><th>In whose court</th><th>Waiting</th><th>Status</th><th></th></tr></thead><tbody>${L.map(s=>`<tr><td data-l="Submittal"><span><b>${s.n}</b> ${E(s.name)}</span></td><td data-l="Whose court"><span${s.who==='You'?' class="flag"':s.who==='Closed'?' class="ok"':''}>${E(s.who)}${s.co?`<br><small class="mut">${E(s.co)}</small>`:''}</span></td><td data-l="Waiting"><span${late(s)?' class="flag"':''}>${s.who==='Closed'?'Done':days(s.days)}</span></td><td data-l="Status"><span>${E(s.st)}${S.chased[s.who]&&late(s)?'<br><small class="mut">Email approved</small>':''}</span></td><td data-l="${s.todo?'Next step':''}">${s.todo?`<button data-todo="${s.n}">${s.todo==='close'?'Mark as closed':'Send for review'}</button>`:''}</td></tr>`).join('')}</tbody></table>
  <section class="gap"><h2>One email per person</h2>${P.length?`<p class="mut">Each email lists everything that person is holding, oldest first.</p>${P.map(w=>`<details class="who"${w===P[0]?' open':''}><summary>${E(w)}, ${E(S.subs.find(s=>s.who===w).co)}</summary><div class="sum">${E(chase(w))}</div><button class="go" data-chase="${E(w)}">Approve email to ${E(w)}</button></details>`).join('')}`:'<p>No overdue submittals are waiting for an email.</p>'}</section>`},
-'summary'(){return`<div class="two"><section><h2>For the boss</h2><p class="mut">Five lines, no detail to dig through.</p><div class="sum" id="s-boss">${E(boss())}</div><button class="go" data-copy="s-boss">Copy</button></section><section><h2>For the team</h2><p class="mut">Every open problem, with where it came from.</p><div class="sum" id="s-team">${E(team())}</div><button data-copy="s-team">Copy</button></section></div>`},
+'costs'(){const b=badInv(),q=b.reduce((n,v)=>n+inv(v).d,0),c=badCr();
+ return`<h2>${b.length?`${$$(q)} on ${pl(b.length,'invoice')} does not match`:'Every invoice matches'}</h2><p class="mut">Each invoice is compared with the order and with what arrived.</p>${b.map(v=>{const x=inv(v);return`<div class="cost"><div><b>${v.n}</b>, ${E(v.sup)}<br>${E(v.item)}, ${v.po}<p class="amt">${$$(x.d)}</p><span class="flag">${E(x.t)}</span><br><small class="mut">Invoice total ${$$(v.qty*v.price)}</small></div><div><div class="sum" style="margin-top:0">${E(x.ask)}</div><div class="acts"><button class="go" data-inv="${v.n}">Approve email to ${E(v.who)}</button><button data-inv="${v.n}" data-pay="1">Pay it as billed</button></div></div></div>`}).join('')}
+ <p class="ok">${S.inv.filter(v=>!inv(v)&&!v.ok).map(v=>v.n).join(' and ')} match and need nothing from you.</p>
+ <section class="gap"><h2>Extra work waiting for a signature</h2>${S.crs.map(x=>`<div class="cost"><div><b>${x.n}</b>, ${E(x.name)}<p class="amt">${$$(x.amt)}</p>${x.ok?'<span class="ok">Email approved</span>':c.includes(x)?`<span class="flag">With ${E(x.who)} for ${days(x.days)}${x.go?', and work has started':''}</span>`:`<span class="mut">With ${E(x.who)} for ${days(x.days)}, not overdue</span>`}</div>${c.includes(x)?`<div><div class="sum" style="margin-top:0">${E(askCr(x))}</div><button class="go" data-cr="${x.n}">Approve email to ${E(x.who)}</button></div>`:''}</div>`).join('')}</section>`},
+'files'(){const f=FILES.find(f=>f.id===fsel),d=fsel==='mine'?mine:f.pdf?null:readRows(f.name,csv(f.t));
+ return`<h2>Bring the files you already have</h2><p class="mut">Every company names its columns differently. RoseraOps works out what each one means.</p><div class="split"><div class="list">${FILES.map(x=>`<button data-file="${x.id}" aria-pressed="${x.id===fsel}"><b>${x.name}</b><small class="mut">${x.from}</small></button>`).join('')}${mine?`<button data-file="mine" aria-pressed="${fsel==='mine'}"><b>${E(mine.name)}</b><small class="mut">Your file</small></button>`:''}
+ <div class="out"><label for="own">Try your own Excel or CSV file</label><input id="own" type="file" accept=".xlsx,.csv,.txt"><small class="mut">It is read in this browser and not uploaded. Dates are read as month/day/year. Do not use confidential files.</small></div></div>
+ <section>${d?fileView(d):`<h2>${f.name}</h2><div class="mail"><b>Oakridge Cable, invoice INV-2291</b><p>Order PO-1044\nJunction boxes, 12 inch\n<mark>250 at $18.40</mark>\nTotal $4,600.00</p></div><p><b>What RoseraOps would do:</b> find order PO-1044, see that 180 arrived, and flag $1,288.</p><button data-go="costs">See the invoice check</button><p class="mut"><small>PDF reading is planned. This example is written by hand.</small></p>`}</section></div>`},
+'summary'(){return`<div class="two"><section><h2>For the boss</h2><p class="mut">Six lines, no detail to dig through.</p><div class="sum" id="s-boss">${E(boss())}</div><button class="go" data-copy="s-boss">Copy</button></section><section><h2>For the team</h2><p class="mut">Every open problem, with where it came from.</p><div class="sum" id="s-team">${E(team())}</div><button data-copy="s-team">Copy</button></section></div>`},
 'emails'(){return`<div class="two"><section><h2>Follow-ups ready to send</h2>${S.drafts.length?`<p class="mut">These suppliers are due for an update. You approve every email until you trust a type of message.</p><ul class="log">${S.drafts.map(id=>{const i=item(id);return`<li style="grid-template-columns:minmax(0,1fr) auto"><span><b>${E(i.sup)}</b><br>${E(i.name.replace(/, feet$/,''))}: still arriving ${F(i.prom)}?</span><button data-ok="${id}" aria-label="Approve ${E(i.name)} follow-up">Approve</button></li>`}).join('')}</ul><div class="acts"><button class="go" id="okall">Approve all ${S.drafts.length}</button></div>`:'<p>All follow-ups are approved.</p>'}</section>
  <section><h2>Handled today</h2><ul class="log">${S.log.map(([t,x,k])=>`<li><span class="mut">${t}</span><span${k==='flag'?' class="flag"':''}>${E(x)}</span></li>`).join('')}</ul></section></div>`},
 'try-a-reply'(){const ex=[['On time','Hi, everything is on track. Your order will arrive February 10.'],['Late','Sorry for the delay. The new delivery date is March 20.'],['Unclear','It should ship soon, maybe next week. We will let you know.']];
@@ -184,10 +229,11 @@ const V={
  <div class="rule"><label for="sub-days">Flag submittals waiting more than this many days</label><input id="sub-days" data-r="sub" type="number" min="1" max="60" value="${S.rules.sub}"></div>
  <section style="margin:24px 0"><h3>Learned from your decisions</h3>${S.rules.shop?`<p>Items from your fabrication shop never need a purchase order.</p><button data-forget="1">Forget this</button>`:'<p class="mut">Nothing yet. Open "Conduit support racks" under "Needs you" and tell RoseraOps your shop makes them.</p>'}</section>
  <p style="max-width:760px"><b>Always flagged:</b> late dates, missing purchase orders, short deliveries, changed quantities, product swaps, production before approval, and replies that are hard to read with confidence.</p><p id="rout" aria-live="polite"></p>`}};
+const fileView=d=>{const M=KIND.filter(k=>d.m[k[0]]!=null);return`<h2>${E(d.name)}</h2><p>${pl(d.rows.length,'row')} read. ${d.skip?`Skipped ${pl(d.skip,'title row')}. `:''}${M.length?`Understood ${pl(M.length,'column')} of ${d.head.filter(x=>x.trim()).length}.`:''}</p>${M.length?`<div class="map">${M.map(k=>`<div><span class="mut">${E(d.head[d.m[k[0]]])}</span><span aria-hidden="true">→</span><b>${k[1]}</b></div>`).join('')}</div><h3 style="margin-top:22px">What needs a look</h3>${d.out.length?`<ul class="log">${d.out.slice(0,12).map(o=>`<li><span class="mut">Row ${o.row}</span><span><b>${E(o.l)}</b><br><span class="flag">${E(o.w)}</span></span></li>`).join('')}</ul>${d.out.length>12?`<p class="mut">And ${d.out.length-12} more.</p>`:''}`:'<p>Nothing was flagged from these columns.</p>'}`:'<p class="flag">No column names were recognized. The first sheet needs a header row.</p>'}<details><summary>See the original rows</summary><div class="scroll"><table class="raw"><thead><tr>${d.head.map(x=>`<th>${E(x)}</th>`).join('')}</tr></thead><tbody>${d.rows.slice(0,8).map(r=>`<tr>${d.head.map((_,i)=>`<td>${E(r[i]??'')}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`};
 const has=k=>S.items.filter(i=>flags(i).some(f=>slot(f.k)===k)).length;
 const pl=(n,a,b=a+'s')=>`${n} ${n===1?a:b}`;
-const boss=()=>{const o=open(),w=subNeeds().length,g=S.items.filter(i=>i.got).length;return`Harbor Point Clinic, ${F(TODAY)}\n\n${pl(g,'material')} of ${S.items.length} fully delivered.\n${pl(has('late'),'material')} will arrive too late.\n${pl(has('nopo'),'material')} ${has('nopo')===1?'has':'have'} no purchase order.\n${pl(w,'submittal')} ${w===1?'needs':'need'} action.\n${o.length?`Needed soonest with a problem: ${o[0].name.replace(/, (feet|type|12).*/,'')}, ${F(o[0].need)}.`:'No material needs a decision.'}`};
-const team=()=>{const o=open(),b=subNeeds();return(o.length?'Materials\n'+o.map(i=>`• ${i.name}: ${flags(i).map(f=>f.t.toLowerCase()).join(', ')}. Needed ${F(i.need)}. ${src(i)[0].toUpperCase()+src(i).slice(1)}.`).join('\n'):'No open material problems.')+'\n\n'+(b.length?'Submittals\n'+b.map(s=>`• ${s.n} ${s.name}: ${s.who==='You'?'with us':'with '+s.who}, ${days(s.days)}. ${s.st}.`).join('\n'):'No submittals need action.')};
+const boss=()=>{const o=open(),w=subNeeds().length,g=S.items.filter(i=>i.got).length;return`Harbor Point Clinic, ${F(TODAY)}\n\n${pl(g,'material')} of ${S.items.length} fully delivered.\n${pl(has('late'),'material')} will arrive too late.\n${pl(has('nopo'),'material')} ${has('nopo')===1?'has':'have'} no purchase order.\n${pl(w,'submittal')} ${w===1?'needs':'need'} action.\n${badInv().length?`${pl(badInv().length,'invoice')} ${badInv().length===1?'does':'do'} not match, ${$$(badInv().reduce((n,v)=>n+inv(v).d,0))} in question.`:'All invoices match.'}\n${o.length?`Needed soonest with a problem: ${o[0].name.replace(/, (feet|type|12).*/,'')}, ${F(o[0].need)}.`:'No material needs a decision.'}`};
+const team=()=>{const o=open(),b=subNeeds();return(o.length?'Materials\n'+o.map(i=>`• ${i.name}: ${flags(i).map(f=>f.t.toLowerCase()).join(', ')}. Needed ${F(i.need)}. ${src(i)[0].toUpperCase()+src(i).slice(1)}.`).join('\n'):'No open material problems.')+'\n\n'+(b.length?'Submittals\n'+b.map(s=>`• ${s.n} ${s.name}: ${s.who==='You'?'with us':'with '+s.who}, ${days(s.days)}. ${s.st}.`).join('\n'):'No submittals need action.')+(costN()?'\n\nCosts\n'+[...badInv().map(v=>`• ${v.n} ${v.sup}: ${inv(v).t}, ${$$(inv(v).d)}.`),...badCr().map(c=>`• ${c.n} ${c.name}: with ${c.who}, ${days(c.days)}, ${$$(c.amt)}.`)].join('\n'):'')};
 const MON='jan feb mar apr may jun jul aug sep oct nov dec'.split(' ');
 const parse=(t,i)=>{const ds=[];let m,re=/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})\b|\b(\d{1,2})\/(\d{1,2})\b/gi;
  while(m=re.exec(t)){const mo=m[1]?MON.indexOf(m[1].toLowerCase())+1:+m[3],d=+(m[2]||m[4]);let x=D(mo,d);if(mo<1||mo>12||new Date(x).getUTCDate()!==d)continue;if(x<TODAY)x=D(mo,d,Y+1);if(!ds.includes(x))ds.push(x)}
@@ -199,10 +245,10 @@ const found=()=>{const i=item(pasted.id),r=pasted.r,g=r.date&&(i.need-r.date)/DA
  return`<div class="out"><p style="margin-top:0"><b>${bad?'<span class="flag">This would be flagged for you</span>':'This would update by itself'}</b></p><p>Delivery date: <b>${r.date?F(r.date):'not clear'}</b><br>Needed on site: <b>${F(i.need)}</b><br>Quantity: <b>${r.qty??'not mentioned'}</b></p>${r.why.length?`<p>${r.why.map(E).join('. ')}.</p>`:g<0?`<p>That is ${days(g)} too late.</p>`:`<p>That leaves ${days(g)} to spare.</p>`}<button class="go" id="apply">Update the item</button></div>`};
 const table=()=>{const L=q.toLowerCase(),r=S.items.filter(i=>(i.name+i.sup+i.po).toLowerCase().includes(L)&&(fil==='all'||(fil==='got'?i.got:fil==='flag'?flags(i).length:!flags(i).length&&!i.got)));
  $('#tbl').innerHTML=r.length?`<table class="stack"><thead><tr>${['Material','Supplier','Quantity','Submittal','Due','Needed','Status'].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${r.map(i=>`<tr>${[flags(i).length?`<button data-open="${i.id}">${E(i.name)}</button>`:`<b>${E(i.name)}</b>`,`${E(i.sup)}<br><small class="mut">${E(i.po||'No order')}</small>`,i.qty.toLocaleString('en-US'),E(i.sub),i.got?'Received':i.prom?F(i.prom):'No date',F(i.need),status(i)].map((c,n)=>`<td data-l="${['Material','Supplier','Quantity','Submittal','Due','Needed','Status'][n]}"><span>${c}</span></td>`).join('')}</tr>`).join('')}</tbody></table>`:'<p>No materials match. Clear the search or choose "All items."</p>'};
-const top=()=>{const n=open().length,m=subNeeds().length,a=S.items.length,b=S.subs.length;
- $('#head').textContent=n||m?`${n?pl(n,'material'):''}${n&&m?' and ':''}${m?pl(m,'submittal'):''} need${n+m===1?'s':''} you today`:'Everything is handled today';
- $('#sub').textContent=`RoseraOps checked ${a} materials and ${b} submittals. ${n+m?'It wrote the emails and put what is needed soonest first.':'It will flag the next problem.'}`;
- $('#nav').innerHTML=[['needs-you',`Needs you (${n})`],['submittals',`Submittals (${m})`],['summary','Summary'],['materials','All materials'],['emails',`Follow-ups (${S.drafts.length})`],['try-a-reply','Try a reply'],['rules','Rules']].map(([h,l])=>`<a href="#${h}"${h===view?' aria-current="page"':''}>${l}</a>`).join('')};
+const top=()=>{const n=open().length,m=subNeeds().length,c=costN(),P=[n&&pl(n,'material'),m&&pl(m,'submittal'),c&&pl(c,'cost item')].filter(Boolean),t=n+m+c;
+ $('#head').textContent=t?`${P.length>1?P.slice(0,-1).join(', ')+' and '+P.at(-1):P[0]} need${t===1?'s':''} you today`:'Everything is handled today';
+ $('#sub').textContent=`RoseraOps checked ${S.items.length} materials, ${S.subs.length} submittals and ${S.inv.length} invoices. ${t?'It wrote the emails and put what is needed soonest first.':'It will flag the next problem.'}`;
+ $('#nav').innerHTML=[['needs-you',`Needs you (${n})`],['submittals',`Submittals (${m})`],['costs',`Costs (${c})`],['files','Your files'],['summary','Summary'],['materials','All materials'],['emails',`Follow-ups (${S.drafts.length})`],['try-a-reply','Try a reply'],['rules','Rules']].map(([h,l])=>`<a href="#${h}"${h===view?' aria-current="page"':''}>${l}</a>`).join('')};
 const draw=()=>{top();$('#main').innerHTML=V[view]();if(view==='materials')table()};
 const go=()=>{const h=location.hash.slice(1);view=Object.hasOwn(V,h)?h:'needs-you';draw()};
 const approve=ids=>{keep();ids.forEach(id=>add(`You approved a follow-up to ${item(id).sup} about ${item(id).name}.`,'you'));S.drafts=S.drafts.filter(d=>!ids.includes(d));draw();say(`${ids.length} follow-up${ids.length>1?'s':''} approved. In the demo, nothing is sent.`)};
@@ -211,6 +257,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.act)act(item(sel),d.act);
  else if(d.todo){keep();const x=S.subs.find(s=>s.n===d.todo);if(x.todo==='close'){x.who='Closed';x.st='Approved';add(`You closed submittal ${x.n}.`,'you')}else{x.who='Renee';x.co='Alder Finch Engineering';x.days=0;x.st='In review';add(`You sent submittal ${x.n} for review.`,'you')}delete x.todo;draw();say(x.who==='Closed'?'Submittal closed.':'Marked as sent to Renee. In the demo, nothing is sent.')}
  else if(d.chase){keep();S.chased[d.chase]=1;add(`You approved an email to ${d.chase} about overdue submittals.`,'you');draw();say('Email approved. In the demo, nothing is sent.')}
+ else if(d.inv){keep();const v=S.inv.find(v=>v.n===d.inv);v.ok=1;add(d.pay?`You chose to pay ${v.n} as billed.`:`You approved an email to ${v.who} about ${v.n}.`,'you');draw();say(d.pay?'Decision saved.':'Email approved. In the demo, nothing is sent.')}
+ else if(d.cr){keep();const c=S.crs.find(c=>c.n===d.cr);c.ok=1;add(`You approved an email to ${c.who} about ${c.n}.`,'you');draw();say('Email approved. In the demo, nothing is sent.')}
+ else if(d.file){fsel=d.file;draw()}
  else if(d.forget){keep();S.rules.shop=false;draw();say('Forgotten. Shop-made items will be flagged again.')}
  else if(d.copy){const x=$('#'+d.copy);prev=null;Promise.resolve().then(()=>navigator.clipboard.writeText(x.textContent)).then(()=>say('Copied.'),()=>{getSelection().selectAllChildren(x);say('Text selected. Press Ctrl+C or Command+C to copy.')})}
  else if(d.go)location.hash=d.go;
@@ -226,6 +275,8 @@ document.addEventListener('input',e=>{const t=e.target;if(t.id==='draft')texts[s
  if(t.id==='pt'||t.id==='pi')pasted={id:$('#pi').value,t:$('#pt').value};
  if(t.id==='court'){court=t.value;draw();$('#court').focus()}
  if(t.id==='buffer'||t.id==='miss'||t.dataset.r){const v=t.value===''?NaN:+t.value;if(v>=+t.min&&v<=+t.max){S.rules[t.dataset.r||t.id]=Math.round(v);top();$('#rout').textContent=`${pl(open().length,'material')} and ${pl(subNeeds().length,'submittal')} need you with these rules.`}}});
+document.addEventListener('change',async e=>{const f=e.target.id==='own'&&e.target.files[0];if(!f)return;prev=null;try{if(f.size>8e6)throw 0;mine=readRows(f.name,/\.xlsx$/i.test(f.name)?await xlsx(await f.arrayBuffer()):csv(await f.text()));fsel='mine';draw();say('File read in your browser.')}catch{say('This file could not be read. Try an .xlsx or .csv file under 8 MB.')}});
 addEventListener('hashchange',()=>{go();scrollTo(0,0)});
-go();
+const start=d=>{if(d?.S?.inv){S=d.S;sel=d.sel;texts=d.texts;q=d.q;fil=d.fil;pasted=d.pasted}go()};
+start({});
 }</script></body></html>

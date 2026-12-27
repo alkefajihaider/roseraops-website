@@ -1,31 +1,90 @@
-import Navbar from '@/components/Navbar';
-import Hero from '@/components/Hero';
-import Problem from '@/components/Problem';
-import HowItWorks from '@/components/HowItWorks';
-import Procore from '@/components/Procore';
-import Founder from '@/components/Founder';
-import Contact from '@/components/Contact';
-import Footer from '@/components/Footer';
+import FallingPetals from '@/components/FallingPetals';
+import FilesToList from '@/components/FilesToList';
+import NeedsYou from '@/components/NeedsYou';
+import Page from '@/components/Page';
+import Source from '@/components/Source';
+import { COMPANY, DEMO_URL, MAILTO } from '@/lib/constants';
+import { pageMetadata } from '@/lib/metadata';
+
+export const metadata = pageMetadata('/', 'RoseraOps | One clear list from every project file', COMPANY.pitch);
 
 export default function Home() {
   return (
-    <>
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:font-semibold focus:text-white"
-      >
-        Skip to content
-      </a>
-      <Navbar />
-      <main id="main-content" tabIndex={-1} className="outline-none">
-        <Hero />
-        <Problem />
-        <HowItWorks />
-        <Procore />
-        <Founder />
-        <Contact />
-      </main>
-      <Footer />
-    </>
+    <Page
+      href="/"
+      tone="rose"
+      end={
+        <>
+          <h2>Bring one job, and see what it finds</h2>
+          <p className="lede mt-4">
+            We are looking for the first contractors to try RoseraOps. Tell us your trade, how many jobs you run and
+            how you track them today.
+          </p>
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <a href={MAILTO} className="btn-main">
+              Try it on one job
+            </a>
+            <a href={`mailto:${COMPANY.email}`} className="font-semibold underline decoration-rose decoration-2 underline-offset-4">
+              {COMPANY.email}
+            </a>
+          </div>
+        </>
+      }
+    >
+      <section className="relative overflow-hidden">
+        <FallingPetals />
+        <div className="wrap relative pb-14 pt-10 sm:pt-16">
+          <img
+            src="/flowers/bouquet.svg"
+            alt=""
+            width={640}
+            height={640}
+            className="pointer-events-none absolute -z-10 hidden sm:block sm:-right-16 sm:-top-10 sm:w-[430px] xl:-right-6 xl:w-[500px]"
+          />
+          <h1 className="max-w-[11.5em] sm:max-w-[9.6em]">Know what is holding up your job, and who to call.</h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed sm:max-w-[30rem] sm:text-xl">{COMPANY.pitch}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href={DEMO_URL} className="btn-main">
+              See the demo
+            </a>
+            <a href={MAILTO} className="btn-soft">
+              Try it on one job
+            </a>
+          </div>
+          <p className="mt-6 max-w-md text-muted">
+            RoseraOps is at the idea stage, with a clickable demo and no customers yet.
+          </p>
+          <img src="/flowers/bouquet.svg" alt="" width={640} height={640} className="mx-auto -mb-20 mt-4 w-[300px] sm:hidden" />
+          <div className="sm:mt-12">
+            <NeedsYou />
+          </div>
+        </div>
+      </section>
+
+      <section className="wrap band">
+        <h2 className="max-w-2xl">Bring the files you already have</h2>
+        <p className="lede mb-9 mt-4">
+          Excel sheets, SAP exports, invoices and PDFs from the contractor platforms you use. There is no new system
+          for the whole job to adopt.
+        </p>
+        <FilesToList />
+        <p className="mt-4 text-muted">
+          The demo can read an Excel or CSV file today, in your browser. Reading PDFs is planned.
+        </p>
+      </section>
+
+      <section className="wrap band">
+        <div className="max-w-2xl">
+          <p className="font-display text-[5.5rem] font-semibold leading-none text-clay sm:text-[8rem]">5.5 hours</p>
+          <p className="mt-4 text-xl leading-relaxed">
+            That is how long construction teams said each person loses every week looking for project information.
+            RoseraOps is meant to give that time back.
+          </p>
+          <p className="mt-3">
+            <Source id="fmi" />
+          </p>
+        </div>
+      </section>
+    </Page>
   );
 }

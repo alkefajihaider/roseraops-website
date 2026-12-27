@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { FLAGS } from '@/lib/constants';
 
 export default function NeedsYou() {
-  const [selected, setSelected] = useState(FLAGS[2].id);
+  const [selected, setSelected] = useState(FLAGS[0].id);
   const [approved, setApproved] = useState<string[]>([]);
 
   const flag = FLAGS.find((f) => f.id === selected) ?? FLAGS[0];
@@ -12,9 +12,9 @@ export default function NeedsYou() {
   const left = FLAGS.length - approved.length;
 
   return (
-    <div className="overflow-hidden rounded-xl bg-white text-ink shadow-[0_24px_60px_-20px_rgba(0,0,0,0.55)]">
+    <div className="relative overflow-hidden rounded-3xl border border-line bg-white shadow-card">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 border-b border-line px-5 py-3.5">
-        <p className="text-lg font-bold" aria-live="polite">
+        <p className="font-display text-xl font-semibold" aria-live="polite">
           {left ? `${left} ${left === 1 ? 'item needs' : 'items need'} you` : 'Nothing needs you'}
         </p>
         <p className="text-sm text-muted">Sample job, made-up data</p>
@@ -31,11 +31,11 @@ export default function NeedsYou() {
                   aria-pressed={f.id === selected}
                   onClick={() => setSelected(f.id)}
                   className={`w-full rounded-lg px-3 py-2.5 text-left transition-colors ${
-                    f.id === selected ? 'bg-blush' : 'hover:bg-soft'
+                    f.id === selected ? 'bg-blush' : 'hover:bg-ivory'
                   }`}
                 >
                   <span className="block font-semibold leading-snug">{f.name}</span>
-                  <span className={`block text-[15px] font-medium ${done ? 'text-action' : 'text-rose'}`}>
+                  <span className={`block text-[15px] font-medium ${done ? 'text-emerald' : 'text-clay'}`}>
                     {done ? 'Email approved' : f.problem}
                   </span>
                   <span className="block text-sm text-muted">Needed {f.needed}</span>
@@ -51,7 +51,7 @@ export default function NeedsYou() {
           <p className="mt-5 text-sm font-semibold">
             Drafted email to {flag.who}, {flag.supplier}
           </p>
-          <p className="mb-4 mt-2 rounded-lg bg-soft p-4 text-[15px] leading-relaxed">{flag.draft}</p>
+          <p className="mb-4 mt-2 rounded-lg bg-ivory p-4 text-[15px] leading-relaxed">{flag.draft}</p>
           <button
             type="button"
             onClick={() =>
@@ -60,7 +60,7 @@ export default function NeedsYou() {
               )
             }
             className={`btn mt-auto w-full ${
-              isApproved ? 'border border-line bg-white hover:bg-soft' : 'bg-action text-white hover:bg-pine'
+              isApproved ? 'border border-line bg-white hover:bg-ivory' : 'bg-emerald text-white hover:bg-forest'
             }`}
           >
             {isApproved ? 'Undo approval' : 'Approve email'}
