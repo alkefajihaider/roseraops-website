@@ -1,18 +1,10 @@
-# RoseraOps — Enterprise AI Cost Optimization & Human-First AI Training
+# RoseraOps website
 
-Premium, floral-themed, statically-exported marketing site for **RoseraOps**.
-Built with Next.js (App Router) + TypeScript + Tailwind CSS. No backend, no
-database, no API routes — a single static page deployable to Cloudflare Pages.
+The marketing site for RoseraOps: AI that chases every material and submittal on
+a construction job and tells the project manager only what needs a decision.
 
-> Prune AI waste. Let human intelligence bloom.
-
-## Stack
-
-- Next.js 14 (App Router, `output: 'export'`)
-- TypeScript
-- Tailwind CSS 3
-- Google Fonts via `next/font` (Playfair Display + Inter — self-hosted at build, no runtime requests)
-- CSS / SVG only for all visuals (no external image dependencies)
+It is a static Next.js 14 site (App Router, TypeScript, Tailwind CSS 3) with no
+backend.
 
 ## Local development
 
@@ -21,69 +13,25 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000.
+Open http://localhost:3000. `npm run build` writes the static site to `out/`.
 
-## Production build (static export)
+## Deployment
 
-```bash
-npm run build
-```
+Cloudflare Pages is connected to this repository. **Anything merged to `main` is
+published to roseraops.com.** Build command `npx next build`, output directory
+`out`.
 
-This generates a fully static site in the `out/` directory.
+Other branches can get a public preview link. To push a commit without one,
+start its message with `[CF-Pages-Skip]`. Do not leave that prefix on a commit
+that should go live on `main`.
 
-## Deploy to Cloudflare Pages
+## Editing
 
-1. Push this repository to GitHub (repo name suggestion: `roseraops-website`).
-2. In Cloudflare Pages, create a project and connect the GitHub repo.
-3. Use these build settings:
-   - **Framework preset:** Next.js (Static HTML Export) — or "None"
-   - **Build command:** `npx next build`
-   - **Build output directory:** `out`
-4. Deploy. Add your custom domain `roseraops.com` under the project's
-   **Custom domains** tab.
+- Site copy, the contact address and the sample data are in `lib/constants.ts`.
+- Colors are in `tailwind.config.ts`. Each section is a file in `components/`.
+- `public/demo/index.html` is the clickable demo, a single self-contained page.
+  The hero and the "materials checked" grid use the same made-up job, so change
+  them together.
 
-The project is configured for static export (`output: 'export'`,
-`images.unoptimized: true`), so no server-side features are used.
-
-## Editing content
-
-- All copy and data live in `lib/constants.ts`.
-- Change the contact email in `lib/constants.ts` (`COMPANY.email` and `MAILTO`).
-- Colors, fonts, and animations are defined in `tailwind.config.ts` and
-  `app/globals.css`.
-
-## Project structure
-
-```
-app/
-  globals.css
-  icon.svg
-  layout.tsx
-  page.tsx
-components/
-  AnimatedCard.tsx
-  BeliefSection.tsx
-  BuiltWithMethodSection.tsx
-  CTASection.tsx
-  FloralBackground.tsx
-  Footer.tsx
-  FounderThesisSection.tsx
-  Hero.tsx
-  MethodSection.tsx
-  Navbar.tsx
-  PhilosophySection.tsx
-  ProblemSection.tsx
-  ProofPointSection.tsx
-  ResearchSection.tsx
-  SectionHeading.tsx
-  ServicesSection.tsx
-  ThesisSection.tsx
-  TrainingRulesSection.tsx
-lib/
-  constants.ts
-next.config.mjs
-package.json
-postcss.config.mjs
-tailwind.config.ts
-tsconfig.json
-```
+Keep the copy to what exists today. The demo uses made-up data and simple rules,
+not AI, and there are no customers yet.
