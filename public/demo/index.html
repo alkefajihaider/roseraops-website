@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RoseraOps tracker demo</title>
+<meta name="description" content="A clickable demo of the RoseraOps material and submittal tracker, using a made-up construction job.">
+<link rel="icon" href="/icon.svg">
+<link rel="canonical" href="https://roseraops.com/demo/">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1a17);--ink:light-dark(#10202b,#eef3f0);--mut:light-dark(#53636b,#a5b5af);--line:light-dark(#dbe2df,#2b3b36);--soft:light-dark(#f1f5f3,#172521);--grn:#14473b;--act:light-dark(#1f6553,#8fd0bb);--acti:light-dark(#fff,#0f1a17);--rose:light-dark(#a63a50,#f3a0ae);--rosebg:light-dark(#fbe9ec,#3a1d24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header{background:var(--grn);color:#fff;padding-top:14px}
+.top{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;font-size:15px}
+.brand{color:#fff;text-decoration:none;min-height:44px;display:flex;gap:9px;align-items:center;font-weight:700;font-size:18px}
+.top button{background:none;border:1px solid #ffffff66;color:#fff}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.05;letter-spacing:-.02em;margin:26px 0 8px;font-weight:700;text-wrap:balance}
+header p{margin:0 0 20px;color:#d5e5df;max-width:68ch}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;color:#d5e5df;text-decoration:none;padding:11px 15px;border-radius:8px 8px 0 0;font-weight:600;min-height:44px}
+nav a[aria-current]{background:var(--bg);color:var(--ink)}
+main{padding-block:24px 48px}
+h2{font-size:24px;line-height:1.2;margin:0 0 6px}h3{font-size:16px;margin:0 0 6px}
+.mut{color:var(--mut)}small{font-size:14px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer}
+button.go{background:var(--act);color:var(--acti);border-color:var(--act)}
+:focus-visible{outline:3px solid #d9879a;outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+textarea{resize:vertical;line-height:1.5}
+label{font-weight:600;font-size:15px;display:block;margin-bottom:5px}
+.split{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px}
+.list{display:grid;gap:8px;align-content:start}
+.list button{text-align:start;padding:12px 14px;font-weight:400;display:block;width:100%}
+.list b{display:block;line-height:1.3}
+.list button[aria-pressed=true]{background:var(--rosebg);border-color:var(--rose)}
+.flag{color:var(--rose);font-weight:600}
+.mail{background:var(--soft);border-radius:10px;padding:16px 18px;margin:16px 0}
+.mail p{margin:8px 0 0;white-space:pre-line}
+mark{background:var(--rosebg);color:var(--rose);font-weight:600;padding:1px 3px;border-radius:3px}
+.bars{margin:18px 0;display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:110px minmax(0,1fr) 62px;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:16px;border-radius:4px;background:var(--act)}.bar.bad i{background:var(--rose)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:10px;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:start;color:var(--mut);font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--line);padding:11px 10px 11px 0;vertical-align:top}
+td button{border:0;background:none;padding:0;min-height:0;text-align:start;color:var(--act);text-decoration:underline;text-underline-offset:3px}
+.log{list-style:none;padding:0;margin:0}.log li{border-bottom:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.out{background:var(--soft);border-radius:10px;padding:16px 18px;margin-top:14px}
+.rule{border-bottom:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:20px;align-items:center;max-width:760px}
+.ok{color:var(--act);font-weight:600}.sum{white-space:pre-line;background:var(--soft);border-radius:10px;padding:16px 18px;margin:10px 0}
+summary{cursor:pointer;padding:10px 0;font-weight:600}.who{border-bottom:1px solid var(--line);padding:6px 0 14px}section.gap{margin-top:32px}
+.empty{padding:36px 0;max-width:52ch}
+#toast{position:fixed;inset:auto 16px 16px;margin:auto;max-width:560px;background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 10px 10px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:9}
+#toast[hidden]{display:none}#toast button{background:none;color:inherit;border-color:currentColor}
+footer{border-top:1px solid var(--line);padding-block:18px 90px;font-size:14px;color:var(--mut)}
+@media(max-width:820px){.split,.two{grid-template-columns:minmax(0,1fr)}.split{gap:20px}}
+@media(max-width:600px){.tools{grid-template-columns:1fr}.bar{grid-template-columns:92px minmax(0,1fr) 56px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px}.stack td::before{content:attr(data-l);color:var(--mut)}}
+</style></head><body>
+<header><div class="w">
+<div class="top"><a class="brand" href="/" aria-label="Back to the RoseraOps website"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 17v11" stroke="#AFC7B5" stroke-width="1.6" stroke-linecap="round"/><path d="M16 24c-4 0-7-2-8-5 4-1 7 1 8 5Z" fill="#AFC7B5"/><circle cx="16" cy="11" r="7.5" fill="#FBEDED" stroke="#B86F6F" stroke-width="1.1"/><path d="M16 5.5c2.4 1.6 3.8 3.4 3.8 5.5S18.4 15 16 16.5C13.6 15 12.2 13.1 12.2 11S13.6 7.1 16 5.5Z" fill="#D8A7A7"/></svg>RoseraOps</a><span>Sample job: Harbor Point Clinic, electrical</span><button id="reset">Reset demo</button></div>
+<h1 id="head"></h1><p id="sub"></p>
+<nav aria-label="Views" id="nav"></nav></div></header>
+<main class="w" id="main"></main>
+<footer class="w">Demo with made-up companies, people and orders. The day is set to Monday, January 11, 2027. Nothing is emailed, and replies are read by simple rules here, not by AI.</footer>
+<div id="toast" role="status" hidden><span></span><button id="undo">Undo</button></div>
+<script>{
+const $=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const Y=2027,D=(m,d,y=Y)=>Date.UTC(y,m-1,d),DAY=864e5,TODAY=D(1,11);
+const F=t=>new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+const days=n=>Math.abs(n)+(Math.abs(n)===1?' day':' days');
+const I=(id,name,po,sup,who,qty,sub,prom,need,x={})=>({id,name,po,sup,who,qty,conf:qty,sub,prom,need,miss:0,...x});
+const SHOP='Our fabrication shop';
+const seed=()=>({done:{},log:[
+ ['8:02','Read a reply from Oakridge Cable. Feeder cable is still due Jan 20.','read'],
+ ['8:02','Read a reply from Corven Switchgear. Panelboards are still due Feb 3.','read'],
+ ['8:03','Read a reply from Brightmoor Lighting. Lighting control panels moved up from Feb 1 to Jan 29.','read'],
+ ['8:03','Read a reply from Pellworth Power. Transformer T-4 is still due Feb 10.','read'],
+ ['8:04','Filed a packing slip for the grounding kit. 1 of 1 received.','read'],
+ ['8:05','Read a reply from Corven Switchgear. Main switchgear moved to Mar 5. Flagged for you.','flag'],
+ ['8:05','Read a reply from Brightmoor Lighting. Fixture quantity does not match. Flagged for you.','flag']],
+ drafts:['fa','tray','vfd','bus'],rules:{buffer:5,miss:2,sub:14,shop:false},items:[
+ I('msb','Main switchgear MSB-1','PO-1041','Corven Switchgear','Dana',1,'Approved',D(3,5),D(2,22),{was:D(2,12),mail:'Hi,\n\nWe have an update on MSB-1. The breaker shipment to our plant slipped, so the lineup will now arrive on March 5 instead of February 12. The rest of the order is not affected.\n\nDana',hit:'will now arrive on March 5'}),
+ I('gen','Generator control panel','PO-1047','Halden Controls','Luis',1,'Approved',D(2,8),D(2,19),{miss:2,mail:'Second follow-up, sent January 7:\n\nHi Luis, can you confirm the generator control panel is still arriving February 8? We asked on January 4 and have not heard back.',hit:'have not heard back',out:1}),
+ I('led','High-bay light fixtures, type H2','PO-1052','Brightmoor Lighting','Priya',140,'Approved',D(1,25),D(2,1),{conf:112,mail:'Good morning,\n\nYour type H2 fixtures are packed and will arrive January 25. The shipment has 112 fixtures.\n\nPriya',hit:'112 fixtures'}),
+ I('ats','Transfer switch ATS-2','PO-1055','Pellworth Power','Marcus',1,'Revise and resubmit',D(2,17),D(3,1),{mail:'Hello,\n\nATS-2 is released to production and on schedule for February 17.\n\nMarcus',hit:'released to production'}),
+ I('pmp','Pump motor starters','PO-1060','Halden Controls','Luis',4,'Approved',D(2,3),D(2,15),{unsure:1,mail:'Hi,\n\nThe starters will arrive February 3. The enclosure you ordered is discontinued, so we plan to ship the equivalent model unless you object.\n\nLuis',hit:'ship the equivalent model'}),
+ I('pnl','Panelboards LP-1 to LP-6','PO-1041','Corven Switchgear','Dana',6,'Approved',D(2,3),D(2,16)),
+ I('cbl','500 kcmil feeder cable, feet','PO-1038','Oakridge Cable','Sam',2400,'Approved',D(1,20),D(2,1)),
+ I('xfm','Dry-type transformer T-4','PO-1055','Pellworth Power','Marcus',1,'Approved',D(2,10),D(2,16)),
+ I('lcp','Lighting control panels','PO-1052','Brightmoor Lighting','Priya',3,'Approved',D(1,29),D(2,12)),
+ I('fa','Fire alarm control panel','PO-1063','Halden Controls','Luis',1,'Approved',D(2,24),D(3,10)),
+ I('tray','Cable tray, 12 inch, feet','PO-1038','Oakridge Cable','Sam',600,'Approved',D(1,18),D(1,27)),
+ I('vfd','Variable frequency drives','PO-1064','Halden Controls','Luis',5,'Approved',D(3,1),D(3,15)),
+ I('bus','Busway, 1600 A, feet','PO-1041','Corven Switchgear','Dana',180,'Approved',D(3,8),D(3,22)),
+ I('gnd','Grounding kit','PO-1038','Oakridge Cable','Sam',1,'Approved',D(1,8),D(1,15),{got:1}),
+ I('jbox','Junction boxes, 12 inch','PO-1044','Oakridge Cable','Sam',250,'Approved',D(1,8),D(1,22),{rec:180,mail:'Packing slip, January 8\n\nPO-1044\nJunction boxes, 12 inch\nOrdered 250, shipped 180',hit:'Ordered 250, shipped 180',slip:1}),
+ I('rack','Conduit support racks','',SHOP,'Rosa',24,'Approved',null,D(1,26)),
+ I('stand','Equipment stands','',SHOP,'Rosa',10,'Approved',null,D(1,29)),
+ I('spd','Surge protection devices','','No supplier yet','Nadia',8,'Approved',null,D(2,17)),
+ I('emt','Conduit, 2 inch, feet','PO-1044','Oakridge Cable','Sam',3200,'Approved',D(1,8),D(1,20),{got:1}),
+ I('sw','Disconnect switches','PO-1041','Corven Switchgear','Dana',12,'Approved',D(1,28),D(2,9)),
+ I('exit','Exit signs','PO-1052','Brightmoor Lighting','Priya',46,'Approved',D(2,2),D(2,22)),
+ I('occ','Occupancy sensors','PO-1052','Brightmoor Lighting','Priya',90,'Approved',D(2,5),D(2,24)),
+ I('mtr','Digital power meters','PO-1041','Corven Switchgear','Dana',4,'Approved',D(2,9),D(2,22)),
+ I('ups','Battery backup unit','PO-1055','Pellworth Power','Marcus',1,'Approved',D(2,18),D(3,4))],
+ chased:{},subs:[
+ {n:'014',name:'Transfer switch ATS-2 drawings',who:'Marcus',co:'Pellworth Power',days:9,st:'Revise and resubmit'},
+ {n:'017',name:'Fire alarm battery calculations',who:'Renee',co:'Alder Finch Engineering',days:24,st:'In review'},
+ {n:'018',name:'High-bay fixture data sheets',who:'You',co:'',days:20,st:'Approved, still open in the log',todo:'close'},
+ {n:'021',name:'Drive harmonic study',who:'You',co:'',days:11,st:'Draft, never sent',todo:'send'},
+ {n:'022',name:'Busway seismic bracing',who:'Renee',co:'Alder Finch Engineering',days:16,st:'In review'},
+ {n:'023',name:'Cable tray support layout',who:'Theo',co:'Norcrest Builders',days:17,st:'Not forwarded to the engineer'},
+ {n:'024',name:'Lighting control drawings',who:'Renee',co:'Alder Finch Engineering',days:5,st:'In review'},
+ {n:'011',name:'Main switchgear drawings',who:'Closed',co:'',days:0,st:'Approved'},
+ {n:'012',name:'Generator control drawings',who:'Closed',co:'',days:0,st:'Approved'},
+ {n:'013',name:'Feeder cable data sheets',who:'Closed',co:'',days:0,st:'Approved'}]});
+let S=seed(),view='needs-you',sel='jbox',court='all',q='',fil='all',texts={},prev=null,pasted=null,tm;
+const item=id=>S.items.find(i=>i.id===id);
+const flags=i=>{if(i.got)return[];const a=[],gap=i.prom?(i.need-i.prom)/DAY:99,p=(k,t)=>S.done[i.id+k]||a.push({k,t});
+ if(!i.po&&!(S.rules.shop&&i.sup===SHOP))p('nopo','No purchase order');
+ if(i.rec<i.qty)p('short'+i.rec,`${i.rec} of ${i.qty} received`);
+ if(gap<0&&!i.rec)p('late'+i.prom,`Arrives ${days(gap)} too late`);else if(gap<S.rules.buffer&&!i.rec)p('tight'+i.prom+S.rules.buffer,`Only ${days(gap)} to spare`);
+ if(i.miss>=S.rules.miss)p('silent'+i.miss,`No answer to ${i.miss} follow-up${i.miss>1?'s':''}`);
+ if(i.conf!==i.qty)p('qty'+i.conf,`${i.conf} confirmed, ${i.qty} ordered`);
+ if(i.sub!=='Approved')p('sub','In production before approval');
+ if(i.unsure)p('unsure'+i.unsure,i.id==='pmp'&&i.unsure===1?'Supplier wants to swap the product':'Reply needs a person to read it');return a};
+const open=()=>S.items.filter(i=>flags(i).length).sort((a,b)=>a.need-b.need);
+const late=s=>s.who!=='You'&&s.who!=='Closed'&&s.days>S.rules.sub;
+const subNeeds=()=>S.subs.filter(s=>s.who==='You'||(late(s)&&!S.chased[s.who]));
+const people=()=>[...new Set(S.subs.filter(s=>late(s)&&!S.chased[s.who]).map(s=>s.who))];
+const chase=w=>{const h=S.subs.filter(s=>s.who===w).sort((a,b)=>b.days-a.days);return`Hi ${w},\n\n${h.length>1?`These ${h.length} submittals are`:'This submittal is'} with you:\n\n${h.map(s=>`${s.n}  ${s.name}, ${days(s.days)}`).join('\n')}\n\n${h.length>1?'Can you send me a return date for each one, starting with the oldest?':'Can you tell me when it will move forward?'}\n\nThanks`};
+const src=i=>`purchasing export, row ${212+S.items.indexOf(i)*7}`;
+const slot=k=>k.match(/^[a-z]+/)[0];
+const plan=i=>{const f=flags(i)[0],k=f&&slot(f.k),hi=`Hi ${i.who},\n\n`,n=i.name.replace(/, (feet|type).*/,'');return{
+ nopo:i.sup===SHOP?{ask:`${hi}We need ${i.qty} ${n.toLowerCase()} on site by ${F(i.need)}. Can you confirm the date they will be ready?\n\nThanks`,alt:'Our shop makes these, stop flagging',note:'RoseraOps will remember this for everything from your fabrication shop.'}:{ask:`${hi}We need ${i.qty} ${n.toLowerCase()} on site by ${F(i.need)}, and I do not see a purchase order. Can you tell me when it will be placed and the expected delivery date?\n\nThanks`,alt:'I will handle the order',note:'This goes to Nadia in purchasing.'},
+ short:{ask:`${hi}We received ${i.rec} of ${i.qty} ${n.toLowerCase()} on ${i.po}. When will the other ${i.qty-i.rec} arrive? We need them on site by ${F(i.need)}.\n\nThanks`,alt:`Accept ${i.rec}`,note:'Accepting closes the order at the received quantity.'},
+ late:{ask:`${hi}${F(i.prom)} is ${days((i.need-i.prom)/DAY)} after we need ${n} on site. Can you send me options to deliver by ${F(i.need)}, including a partial shipment or faster freight, with any added cost?\n\nThanks`,alt:`Accept ${F(i.prom)}`,note:'Accepting keeps the late date, so the job schedule needs a change.'},
+ tight:{ask:`${hi}We need ${n} on site by ${F(i.need)}, so ${F(i.prom)} leaves little room. Can you confirm the date is firm and tell me right away if it moves?\n\nThanks`,alt:'Accept the short buffer',note:'The date still works, but a small slip would make it late.'},
+ silent:{ask:`${hi}This is our third request about ${n} on ${i.po}. Please confirm the ${F(i.prom)} delivery by end of day tomorrow, or give me the name of your manager.\n\nThanks`,alt:'I will call them',note:'Calling marks the item as handled by you.'},
+ qty:{ask:`${hi}${i.po} is for ${i.qty} of ${n}, and your note says ${i.conf}. When will the other ${Math.max(0,i.qty-i.conf)} arrive?\n\nThanks`,alt:`Accept ${i.conf}`,note:'Accepting changes the expected quantity.'},
+ sub:{ask:`${hi}The submittal for ${n} came back "revise and resubmit." Please stop production until we send written approval, and tell me what has been built so far.\n\nThanks`,alt:'Let production continue',note:'Continuing means accepting the risk of rework.'},
+ unsure:{ask:`${hi}Please do not ship a different product yet. Send the data sheet and any price change for ${n} so we can submit it for approval.\n\nThanks`,alt:'I read it, no change needed',note:'A product change usually needs a new submittal.'}}[k]};
+const say=(t)=>{clearTimeout(tm);const b=$('#toast');b.hidden=false;b.firstChild.textContent=t;$('#undo').hidden=!prev;tm=setTimeout(()=>b.hidden=true,9000)};
+const keep=()=>prev=JSON.stringify({S,sel,texts});
+const add=(t,k)=>S.log.unshift(['Now',t,k]);
+const act=(i,how)=>{keep();const all=flags(i),f=all[0],p=plan(i);
+ if(how==='alt'&&slot(f.k)==='qty')i.qty=i.conf;else if(how==='alt'&&slot(f.k)==='short'){i.qty=i.rec;i.got=1}else if(how==='alt'&&slot(f.k)==='nopo'&&i.sup===SHOP)S.rules.shop=true;else S.done[i.id+f.k]=how==='alt'?p.alt:'Reply approved';
+ delete texts[i.id];add(how==='alt'?`You decided on ${i.name}: ${p.alt.toLowerCase()}.`:`You approved an email to ${i.who} about ${i.name}.`,'you');
+ const o=open();if(!o.includes(i))sel=o[0]?.id;draw();say(how==='alt'&&S.rules.shop&&i.sup===SHOP?'Learned. Shop-made items will not be flagged for a missing order.':how==='alt'?'Decision saved.':'Email approved. In the demo, nothing is sent.')};
+const status=i=>{const f=flags(i);if(f.length)return`<span class="flag">${E(f[0].t)}</span>`;if(i.got)return'<span class="ok">Delivered</span>';if(!i.po&&i.sup===SHOP)return'Made in our shop';return Object.keys(S.done).some(k=>k.startsWith(i.id))?'Decided by you':'On track'};
+const bars=i=>{if(!i.prom||i.rec)return'';const end=Math.max(i.prom||0,i.need,i.was||0),w=t=>Math.max(3,(t-TODAY)/(end-TODAY)*100),r=(l,t,b)=>`<div class="bar${b?' bad':''}"><span>${l}</span><i style="width:${w(t)}%"></i><b>${F(t)}</b></div>`;return`<div class="bars" aria-label="Days from today">${r('Needed',i.need)}${i.was?r('Was due',i.was):''}${i.prom&&!i.rec?r('Now due',i.prom,i.prom>i.need):''}</div>`};
+const mail=i=>{if(!i.mail)return'';const t=E(i.mail),h=i.hit&&E(i.hit);return`<div class="mail"><b>${i.slip?'':i.out?'To ':'From '}${i.slip?'':E(i.who)+', '}${E(i.sup)}</b><p>${h?t.replace(h,()=>`<mark>${h}</mark>`):t}</p></div>`};
+const V={
+'needs-you'(){const o=open();if(!o.length)return`<div class="empty"><h2>Nothing needs you</h2><p>Every flagged material has a decision. RoseraOps keeps following up and will flag the next problem.</p><button data-go="materials">See all materials</button></div>`;
+ if(!o.some(i=>i.id===sel))sel=o[0].id;const i=item(sel),f=flags(i),p=plan(i);
+ return`<div class="split"><div class="list"><small class="mut">Needed soonest first</small>${o.map(x=>`<button data-sel="${x.id}" aria-pressed="${x.id===sel}"><b>${E(x.name)}</b><span class="flag">${E(flags(x)[0].t)}</span><br><small class="mut">Needed ${F(x.need)}</small></button>`).join('')}</div>
+ <section id="detail" tabindex="-1"><h2>${E(i.name)}</h2><span class="mut">${E(i.sup)}${i.po?', '+E(i.po):''}. Submittal: ${E(i.sub.toLowerCase())}.<br><small>Source: ${src(i)}</small></span>
+ <p class="flag" style="margin:8px 0 0">${f.map(x=>E(x.t)).join('. ')}.</p>${bars(i)}${mail(i)}
+ <label for="draft">Suggested email to ${E(i.who)}</label><textarea id="draft" rows="7">${E(texts[i.id]??p.ask)}</textarea>
+ <div class="acts"><button class="go" data-act="send">Approve email</button><button data-act="alt">${E(p.alt)}</button></div><small class="mut">${E(p.note)}</small></section></div>`},
+'materials'(){return`<h2>All materials</h2><div class="tools"><input id="q" type="search" placeholder="Search item, supplier or order" aria-label="Search materials" value="${E(q)}"><select id="fil" aria-label="Filter by status">${[['all','All items'],['flag','Needs you'],['ok','No action needed'],['got','Delivered']].map(([v,l])=>`<option value="${v}"${v===fil?' selected':''}>${l}</option>`).join('')}</select></div><div id="tbl"></div>`},
+'submittals'(){const c=court,L=S.subs.filter(s=>c==='all'||(c==='open'?s.who!=='Closed':s.who===c)),P=people(),names=[...new Set(S.subs.map(s=>s.who))];
+ return`<h2>Whose court is it in?</h2><p class="mut">Built from the submittal log you export from Procore. Anything waiting more than ${days(S.rules.sub)} is flagged.</p>
+ <div style="max-width:280px;margin:14px 0"><label for="court">Show</label><select id="court">${[['all','All submittals'],['open','Everything open'],...names.map(n=>[n,n])].map(([v,l])=>`<option value="${v}"${v===c?' selected':''}>${l}</option>`).join('')}</select></div>
+ <table class="stack"><thead><tr><th>Submittal</th><th>In whose court</th><th>Waiting</th><th>Status</th><th></th></tr></thead><tbody>${L.map(s=>`<tr><td data-l="Submittal"><span><b>${s.n}</b> ${E(s.name)}</span></td><td data-l="Whose court"><span${s.who==='You'?' class="flag"':s.who==='Closed'?' class="ok"':''}>${E(s.who)}${s.co?`<br><small class="mut">${E(s.co)}</small>`:''}</span></td><td data-l="Waiting"><span${late(s)?' class="flag"':''}>${s.who==='Closed'?'Done':days(s.days)}</span></td><td data-l="Status"><span>${E(s.st)}${S.chased[s.who]&&late(s)?'<br><small class="mut">Email approved</small>':''}</span></td><td data-l="${s.todo?'Next step':''}">${s.todo?`<button data-todo="${s.n}">${s.todo==='close'?'Mark as closed':'Send for review'}</button>`:''}</td></tr>`).join('')}</tbody></table>
+ <section class="gap"><h2>One email per person</h2>${P.length?`<p class="mut">Each email lists everything that person is holding, oldest first.</p>${P.map(w=>`<details class="who"${w===P[0]?' open':''}><summary>${E(w)}, ${E(S.subs.find(s=>s.who===w).co)}</summary><div class="sum">${E(chase(w))}</div><button class="go" data-chase="${E(w)}">Approve email to ${E(w)}</button></details>`).join('')}`:'<p>No overdue submittals are waiting for an email.</p>'}</section>`},
+'summary'(){return`<div class="two"><section><h2>For the boss</h2><p class="mut">Five lines, no detail to dig through.</p><div class="sum" id="s-boss">${E(boss())}</div><button class="go" data-copy="s-boss">Copy</button></section><section><h2>For the team</h2><p class="mut">Every open problem, with where it came from.</p><div class="sum" id="s-team">${E(team())}</div><button data-copy="s-team">Copy</button></section></div>`},
+'emails'(){return`<div class="two"><section><h2>Follow-ups ready to send</h2>${S.drafts.length?`<p class="mut">These suppliers are due for an update. You approve every email until you trust a type of message.</p><ul class="log">${S.drafts.map(id=>{const i=item(id);return`<li style="grid-template-columns:minmax(0,1fr) auto"><span><b>${E(i.sup)}</b><br>${E(i.name.replace(/, feet$/,''))}: still arriving ${F(i.prom)}?</span><button data-ok="${id}" aria-label="Approve ${E(i.name)} follow-up">Approve</button></li>`}).join('')}</ul><div class="acts"><button class="go" id="okall">Approve all ${S.drafts.length}</button></div>`:'<p>All follow-ups are approved.</p>'}</section>
+ <section><h2>Handled today</h2><ul class="log">${S.log.map(([t,x,k])=>`<li><span class="mut">${t}</span><span${k==='flag'?' class="flag"':''}>${E(x)}</span></li>`).join('')}</ul></section></div>`},
+'try-a-reply'(){const ex=[['On time','Hi, everything is on track. Your order will arrive February 10.'],['Late','Sorry for the delay. The new delivery date is March 20.'],['Unclear','It should ship soon, maybe next week. We will let you know.']];
+ return`<div class="two"><section><h2>Paste a supplier reply</h2><p class="mut">Use made-up text only. The demo looks for a date, a quantity and uncertain wording.</p><label for="pi">Material</label><select id="pi">${S.items.filter(i=>!i.got&&i.po&&!i.rec).map(i=>`<option value="${i.id}"${i.id===(pasted?.id||'xfm')?' selected':''}>${E(i.name)}</option>`).join('')}</select>
+ <label for="pt" style="margin-top:14px">Reply</label><textarea id="pt" rows="6">${E(pasted?.t??ex[1][1])}</textarea><div class="acts">${ex.map((e,n)=>`<button data-ex="${E(e[1])}">${e[0]}</button>`).join('')}<button class="go" id="read">Read reply</button></div></section>
+ <section><h2>What RoseraOps found</h2>${pasted?.r?found():'<p class="mut">Choose an example or write your own, then select "Read reply."</p>'}</section></div>`},
+'rules'(){return`<h2>When should RoseraOps ask you?</h2><p class="mut">Change a rule and the "Needs you" list updates.</p>
+ <div class="rule"><label for="buffer">Flag deliveries with fewer than this many days to spare</label><input id="buffer" type="number" min="0" max="30" value="${S.rules.buffer}"></div>
+ <div class="rule"><label for="miss">Flag suppliers after this many unanswered follow-ups</label><input id="miss" type="number" min="1" max="5" value="${S.rules.miss}"></div>
+ <div class="rule"><label for="sub-days">Flag submittals waiting more than this many days</label><input id="sub-days" data-r="sub" type="number" min="1" max="60" value="${S.rules.sub}"></div>
+ <section style="margin:24px 0"><h3>Learned from your decisions</h3>${S.rules.shop?`<p>Items from your fabrication shop never need a purchase order.</p><button data-forget="1">Forget this</button>`:'<p class="mut">Nothing yet. Open "Conduit support racks" under "Needs you" and tell RoseraOps your shop makes them.</p>'}</section>
+ <p style="max-width:760px"><b>Always flagged:</b> late dates, missing purchase orders, short deliveries, changed quantities, product swaps, production before approval, and replies that are hard to read with confidence.</p><p id="rout" aria-live="polite"></p>`}};
+const has=k=>S.items.filter(i=>flags(i).some(f=>slot(f.k)===k)).length;
+const pl=(n,a,b=a+'s')=>`${n} ${n===1?a:b}`;
+const boss=()=>{const o=open(),w=subNeeds().length,g=S.items.filter(i=>i.got).length;return`Harbor Point Clinic, ${F(TODAY)}\n\n${pl(g,'material')} of ${S.items.length} fully delivered.\n${pl(has('late'),'material')} will arrive too late.\n${pl(has('nopo'),'material')} ${has('nopo')===1?'has':'have'} no purchase order.\n${pl(w,'submittal')} ${w===1?'needs':'need'} action.\n${o.length?`Needed soonest with a problem: ${o[0].name.replace(/, (feet|type|12).*/,'')}, ${F(o[0].need)}.`:'No material needs a decision.'}`};
+const team=()=>{const o=open(),b=subNeeds();return(o.length?'Materials\n'+o.map(i=>`• ${i.name}: ${flags(i).map(f=>f.t.toLowerCase()).join(', ')}. Needed ${F(i.need)}. ${src(i)[0].toUpperCase()+src(i).slice(1)}.`).join('\n'):'No open material problems.')+'\n\n'+(b.length?'Submittals\n'+b.map(s=>`• ${s.n} ${s.name}: ${s.who==='You'?'with us':'with '+s.who}, ${days(s.days)}. ${s.st}.`).join('\n'):'No submittals need action.')};
+const MON='jan feb mar apr may jun jul aug sep oct nov dec'.split(' ');
+const parse=(t,i)=>{const ds=[];let m,re=/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})\b|\b(\d{1,2})\/(\d{1,2})\b/gi;
+ while(m=re.exec(t)){const mo=m[1]?MON.indexOf(m[1].toLowerCase())+1:+m[3],d=+(m[2]||m[4]);let x=D(mo,d);if(mo<1||mo>12||new Date(x).getUTCDate()!==d)continue;if(x<TODAY)x=D(mo,d,Y+1);if(!ds.includes(x))ds.push(x)}
+ const n=t.match(/\b([\d,]+)\s*(?:of\b|units?|pieces|pcs|feet|ft|fixtures|panels|each)/i),why=[];
+ if(ds.length>1)why.push('It mentions more than one date');if(!ds.length)why.push('It gives no clear date');
+ const w=t.match(/\b(should|maybe|might|hopefully|soon|tbd|not sure|cancel\w*|discontinued|substitut\w*|equivalent|price|increase|damaged)\b/i);if(w)why.push(`It says "${w[0]}"`);
+ return{date:ds.length===1?ds[0]:null,qty:n?+n[1].replace(/,/g,''):null,why}};
+const found=()=>{const i=item(pasted.id),r=pasted.r,g=r.date&&(i.need-r.date)/DAY,bad=r.why.length||g<S.rules.buffer||(r.qty!=null&&r.qty!==i.qty);
+ return`<div class="out"><p style="margin-top:0"><b>${bad?'<span class="flag">This would be flagged for you</span>':'This would update by itself'}</b></p><p>Delivery date: <b>${r.date?F(r.date):'not clear'}</b><br>Needed on site: <b>${F(i.need)}</b><br>Quantity: <b>${r.qty??'not mentioned'}</b></p>${r.why.length?`<p>${r.why.map(E).join('. ')}.</p>`:g<0?`<p>That is ${days(g)} too late.</p>`:`<p>That leaves ${days(g)} to spare.</p>`}<button class="go" id="apply">Update the item</button></div>`};
+const table=()=>{const L=q.toLowerCase(),r=S.items.filter(i=>(i.name+i.sup+i.po).toLowerCase().includes(L)&&(fil==='all'||(fil==='got'?i.got:fil==='flag'?flags(i).length:!flags(i).length&&!i.got)));
+ $('#tbl').innerHTML=r.length?`<table class="stack"><thead><tr>${['Material','Supplier','Quantity','Submittal','Due','Needed','Status'].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${r.map(i=>`<tr>${[flags(i).length?`<button data-open="${i.id}">${E(i.name)}</button>`:`<b>${E(i.name)}</b>`,`${E(i.sup)}<br><small class="mut">${E(i.po||'No order')}</small>`,i.qty.toLocaleString('en-US'),E(i.sub),i.got?'Received':i.prom?F(i.prom):'No date',F(i.need),status(i)].map((c,n)=>`<td data-l="${['Material','Supplier','Quantity','Submittal','Due','Needed','Status'][n]}"><span>${c}</span></td>`).join('')}</tr>`).join('')}</tbody></table>`:'<p>No materials match. Clear the search or choose "All items."</p>'};
+const top=()=>{const n=open().length,m=subNeeds().length,a=S.items.length,b=S.subs.length;
+ $('#head').textContent=n||m?`${n?pl(n,'material'):''}${n&&m?' and ':''}${m?pl(m,'submittal'):''} need${n+m===1?'s':''} you today`:'Everything is handled today';
+ $('#sub').textContent=`RoseraOps checked ${a} materials and ${b} submittals. ${n+m?'It wrote the emails and put what is needed soonest first.':'It will flag the next problem.'}`;
+ $('#nav').innerHTML=[['needs-you',`Needs you (${n})`],['submittals',`Submittals (${m})`],['summary','Summary'],['materials','All materials'],['emails',`Follow-ups (${S.drafts.length})`],['try-a-reply','Try a reply'],['rules','Rules']].map(([h,l])=>`<a href="#${h}"${h===view?' aria-current="page"':''}>${l}</a>`).join('')};
+const draw=()=>{top();$('#main').innerHTML=V[view]();if(view==='materials')table()};
+const go=()=>{const h=location.hash.slice(1);view=Object.hasOwn(V,h)?h:'needs-you';draw()};
+const approve=ids=>{keep();ids.forEach(id=>add(`You approved a follow-up to ${item(id).sup} about ${item(id).name}.`,'you'));S.drafts=S.drafts.filter(d=>!ids.includes(d));draw();say(`${ids.length} follow-up${ids.length>1?'s':''} approved. In the demo, nothing is sent.`)};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.sel){sel=d.sel;draw();const x=$('#detail');x.focus({preventScroll:true});if(innerWidth<=820)x.scrollIntoView()}
+ else if(d.act)act(item(sel),d.act);
+ else if(d.todo){keep();const x=S.subs.find(s=>s.n===d.todo);if(x.todo==='close'){x.who='Closed';x.st='Approved';add(`You closed submittal ${x.n}.`,'you')}else{x.who='Renee';x.co='Alder Finch Engineering';x.days=0;x.st='In review';add(`You sent submittal ${x.n} for review.`,'you')}delete x.todo;draw();say(x.who==='Closed'?'Submittal closed.':'Marked as sent to Renee. In the demo, nothing is sent.')}
+ else if(d.chase){keep();S.chased[d.chase]=1;add(`You approved an email to ${d.chase} about overdue submittals.`,'you');draw();say('Email approved. In the demo, nothing is sent.')}
+ else if(d.forget){keep();S.rules.shop=false;draw();say('Forgotten. Shop-made items will be flagged again.')}
+ else if(d.copy){const x=$('#'+d.copy);prev=null;Promise.resolve().then(()=>navigator.clipboard.writeText(x.textContent)).then(()=>say('Copied.'),()=>{getSelection().selectAllChildren(x);say('Text selected. Press Ctrl+C or Command+C to copy.')})}
+ else if(d.go)location.hash=d.go;
+ else if(d.open){sel=d.open;location.hash='needs-you'}
+ else if(d.ok)approve([d.ok]);else if(b.id==='okall')approve([...S.drafts]);
+ else if(d.ex){pasted={id:$('#pi').value,t:d.ex};draw()}
+ else if(b.id==='read'){const t=$('#pt').value.trim(),id=$('#pi').value;if(!t){say('Write a reply first.');return}pasted={id,t,r:parse(t,item(id))};draw()}
+ else if(b.id==='apply'){keep();const i=item(pasted.id),r=pasted.r;if(r.date&&r.date!==i.prom){i.was=i.prom;i.prom=r.date}if(r.qty!=null)i.conf=r.qty;i.unsure=r.why.length?(i.unsure||1)+1:0;i.miss=0;i.mail=pasted.t;i.hit='';i.out=0;
+  const n=flags(i).length;add(`Read a reply from ${i.sup} about ${i.name}.${n?' Flagged for you.':' No action needed.'}`,n?'flag':'read');pasted=null;if(n){sel=i.id;location.hash='needs-you'}draw();say(n?'Item updated and flagged.':'Item updated. No action needed.')}
+ else if(b.id==='undo'){const p=JSON.parse(prev);S=p.S;sel=p.sel;texts=p.texts;prev=null;draw();say('Undone.')}
+ else if(b.id==='reset'){keep();S=seed();sel='jbox';court='all';texts={};pasted=null;q='';fil='all';draw();say('Demo reset.')}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='draft')texts[sel]=t.value;if(t.id==='q'){q=t.value;table()}if(t.id==='fil'){fil=t.value;table()}
+ if(t.id==='pt'||t.id==='pi')pasted={id:$('#pi').value,t:$('#pt').value};
+ if(t.id==='court'){court=t.value;draw();$('#court').focus()}
+ if(t.id==='buffer'||t.id==='miss'||t.dataset.r){const v=t.value===''?NaN:+t.value;if(v>=+t.min&&v<=+t.max){S.rules[t.dataset.r||t.id]=Math.round(v);top();$('#rout').textContent=`${pl(open().length,'material')} and ${pl(subNeeds().length,'submittal')} need you with these rules.`}}});
+addEventListener('hashchange',()=>{go();scrollTo(0,0)});
+go();
+}</script></body></html>

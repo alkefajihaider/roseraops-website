@@ -1,277 +1,32 @@
-import { HERO_COST_CARDS, MAILTO } from '@/lib/constants';
-import AnimatedCard from './AnimatedCard';
-
-// Ring node positions as % within the visual panel.
-const NODES = [
-  { label: 'Measure', x: 50, y: 11, accent: 'emerald' },
-  { label: 'Reduce', x: 85, y: 29, accent: 'teal' },
-  { label: 'Systemize', x: 80, y: 83, accent: 'gold' },
-  { label: 'Verify', x: 22, y: 83, accent: 'clay' },
-  { label: 'Optimize', x: 15, y: 30, accent: 'sage' },
-];
-
-const VINES = [
-  'M50 46 C 46 34, 54 22, 50 13',
-  'M50 46 C 64 42, 78 36, 84 31',
-  'M50 46 C 62 58, 74 70, 79 81',
-  'M50 46 C 40 60, 30 72, 23 81',
-  'M50 46 C 36 42, 24 36, 17 32',
-];
-
-const accentText: Record<string, string> = {
-  emerald: 'text-emerald',
-  teal: 'text-[#1C6F71]',
-  gold: 'text-[#8A6A1F]',
-  clay: 'text-[#985252]',
-  sage: 'text-emerald',
-};
-
-const accentDot: Record<string, string> = {
-  emerald: '#2F6F5E',
-  teal: '#4CA6A8',
-  gold: '#D9B56D',
-  clay: '#B86F6F',
-  sage: '#AFC7B5',
-};
-
-const toneStyles: Record<string, string> = {
-  clay: 'text-[#985252]',
-  gold: 'text-[#8A6A1F]',
-  teal: 'text-[#1C6F71]',
-  emerald: 'text-emerald',
-};
-
-function Dashboard() {
-  return (
-    <div className="relative mx-auto w-full max-w-xl">
-      <div className="absolute inset-6 -z-10 rounded-[2rem] bg-[radial-gradient(circle_at_50%_40%,rgba(216,167,167,0.35),transparent_70%)] blur-2xl" />
-
-      <div className="glass relative rounded-[1.75rem] p-5 shadow-glow sm:p-7">
-        <div className="mb-5 flex items-center justify-between">
-          <span className="eyebrow">
-            <span aria-hidden className="inline-block h-px w-5 bg-current opacity-60" />
-            AI SpendOps Workflow
-          </span>
-          <span className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-rose/70" />
-            <span className="h-2 w-2 rounded-full bg-gold/70" />
-            <span className="h-2 w-2 rounded-full bg-sage" />
-          </span>
-        </div>
-
-        <div className="relative aspect-[4/3.5] w-full">
-          <svg
-            viewBox="0 0 100 100"
-            preserveAspectRatio="none"
-            className="absolute inset-0 h-full w-full"
-            aria-hidden
-          >
-            {VINES.map((d, i) => (
-              <g key={i}>
-                <path
-                  d={d}
-                  fill="none"
-                  stroke="rgba(47,111,94,0.30)"
-                  strokeWidth="1.4"
-                  vectorEffect="non-scaling-stroke"
-                  strokeLinecap="round"
-                />
-                <path
-                  d={d}
-                  fill="none"
-                  stroke={accentDot[NODES[i].accent]}
-                  strokeWidth="1.4"
-                  strokeDasharray="2 10"
-                  vectorEffect="non-scaling-stroke"
-                  strokeLinecap="round"
-                  opacity="0.7"
-                >
-                  <animate
-                    attributeName="stroke-dashoffset"
-                    from="24"
-                    to="0"
-                    dur={`${3 + i * 0.4}s`}
-                    repeatCount="indefinite"
-                  />
-                </path>
-              </g>
-            ))}
-          </svg>
-
-          <div
-            className="absolute z-10 -translate-x-1/2 -translate-y-1/2"
-            style={{ left: '50%', top: '46%' }}
-          >
-            <div className="animate-pulseNode rounded-2xl border border-emerald/25 bg-card px-4 py-3 text-center shadow-lift">
-              <div className="font-display text-sm font-semibold leading-tight text-ink sm:text-base">
-                Human
-                <br />
-                Judgment
-              </div>
-              <div className="mt-1 text-[10px] font-medium uppercase tracking-eyebrow text-emerald">
-                Controls the system
-              </div>
-            </div>
-          </div>
-
-          {NODES.map((n) => (
-            <div
-              key={n.label}
-              className="absolute z-10 -translate-x-1/2 -translate-y-1/2"
-              style={{ left: `${n.x}%`, top: `${n.y}%` }}
-            >
-              <div className="flex items-center gap-1.5 rounded-full border border-ink/10 bg-card/90 px-3 py-1.5 shadow-soft backdrop-blur">
-                <span
-                  className="h-1.5 w-1.5 rounded-full"
-                  style={{ backgroundColor: accentDot[n.accent] }}
-                />
-                <span className={`text-xs font-semibold ${accentText[n.accent]}`}>
-                  {n.label}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-          {HERO_COST_CARDS.map((c) => (
-            <div
-              key={c.label}
-              className="rounded-xl border border-ink/8 bg-mist/60 px-3 py-2.5"
-            >
-              <div className="text-[10px] font-medium uppercase tracking-wide text-ink/65">
-                {c.label}
-              </div>
-              <div className={`mt-1 text-sm font-semibold tabnums ${toneStyles[c.tone]}`}>
-                {c.value}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
+import { DEMO_URL, MAILTO } from '@/lib/constants';
+import NeedsYou from './NeedsYou';
 
 export default function Hero() {
   return (
-    <section id="home" className="relative overflow-hidden pt-28 sm:pt-32 lg:pt-36">
-      <div className="container-px grid items-center gap-14 pb-20 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:pb-28">
+    <section className="bg-pine text-white">
+      <div className="wrap grid items-center gap-10 py-12 sm:py-16 xl:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] xl:gap-14 xl:py-20">
         <div>
-          <AnimatedCard>
-            <span className="eyebrow">
-              <span aria-hidden className="inline-block h-px w-6 bg-current opacity-60" />
-              AI SpendOps for the enterprise AI era
-            </span>
-          </AnimatedCard>
-
-          <AnimatedCard delay={80}>
-            <h1 className="mt-6 font-display text-4xl font-semibold leading-[1.05] tracking-tight text-ink text-balance sm:text-5xl lg:text-[3.4rem]">
-              Companies are adopting AI faster than they can control the{' '}
-              <span className="relative whitespace-nowrap text-clay">
-                cost
-                <svg
-                  className="absolute -bottom-2 left-0 h-3 w-full text-rose"
-                  viewBox="0 0 200 12"
-                  fill="none"
-                  preserveAspectRatio="none"
-                  aria-hidden
-                >
-                  <path
-                    d="M2 8C40 3 80 3 120 6s60 4 78 1"
-                    stroke="currentColor"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </span>
-              .
-            </h1>
-          </AnimatedCard>
-
-          <AnimatedCard delay={160}>
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-ink/70 text-pretty">
-              RoseraOps starts with audit-led AI cost intelligence, then productizes
-              the repeatable patterns into software for AI spend visibility, workflow
-              optimization, and human-first AI adoption.
-            </p>
-          </AnimatedCard>
-
-          <AnimatedCard delay={240}>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <a href={MAILTO} className="btn-primary">
-                Start an AI SpendOps Audit
-                <span aria-hidden>→</span>
-              </a>
-              <a href="#thesis" className="btn-ghost">
-                View the Platform Thesis
-              </a>
-            </div>
-          </AnimatedCard>
-
-          <AnimatedCard delay={320}>
-            <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm text-ink/65">
-              <span className="flex items-center gap-2">
-                <Sprout /> Audit-led, not tool-led
-              </span>
-              <span className="flex items-center gap-2">
-                <Sprout /> Built to become software
-              </span>
-              <span className="flex items-center gap-2">
-                <Sprout /> Value per AI dollar
-              </span>
-            </div>
-          </AnimatedCard>
+          <h1 className="text-[2.5rem] leading-[1.04] sm:text-6xl">
+            Know what is holding up your job, and who to call.
+          </h1>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-[#D5E5DF] sm:text-xl">
+            RoseraOps checks every material and submittal, writes the follow-ups and flags only what needs you.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href={DEMO_URL} className="btn bg-white text-pine hover:bg-petal">
+              See the demo
+            </a>
+            <a href={MAILTO} className="btn border border-white/50 text-white hover:bg-white/10">
+              Try it on one job
+            </a>
+          </div>
+          <p className="mt-6 max-w-lg text-[#D5E5DF]">
+            RoseraOps is at the idea stage. The demo is clickable, and we are looking for the first contractors to
+            try it.
+          </p>
         </div>
-
-        <AnimatedCard delay={200} className="animate-float">
-          <Dashboard />
-        </AnimatedCard>
+        <NeedsYou />
       </div>
-
-      <FloralDivider />
     </section>
-  );
-}
-
-function Sprout() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
-      <path d="M8 14V7" stroke="#2F6F5E" strokeWidth="1.3" strokeLinecap="round" />
-      <path
-        d="M8 9C5 9 3 7 3 4c3 0 5 2 5 5Z"
-        fill="#AFC7B5"
-        stroke="#2F6F5E"
-        strokeWidth="0.7"
-      />
-      <path
-        d="M8 8c0-3 2-5 5-5 0 3-2 5-5 5Z"
-        fill="#D8A7A7"
-        stroke="#B86F6F"
-        strokeWidth="0.7"
-      />
-    </svg>
-  );
-}
-
-export function FloralDivider() {
-  return (
-    <div className="container-px" aria-hidden>
-      <div className="relative flex items-center justify-center">
-        <div className="hairline" />
-        <svg
-          className="absolute bg-ivory px-4"
-          width="56"
-          height="22"
-          viewBox="0 0 56 22"
-          fill="none"
-        >
-          <path d="M28 4v14" stroke="#2F6F5E" strokeWidth="1" />
-          <path d="M28 12c-6 0-10-3-11-7 6-1 10 2 11 7Z" fill="#AFC7B5" opacity="0.9" />
-          <path d="M28 12c6 0 10-3 11-7-6-1-10 2-11 7Z" fill="#D8A7A7" opacity="0.9" />
-          <circle cx="28" cy="4" r="2.5" fill="#D9B56D" />
-        </svg>
-      </div>
-    </div>
   );
 }
