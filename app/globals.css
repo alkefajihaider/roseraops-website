@@ -5,41 +5,116 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 80px;
   }
 
   body {
-    @apply bg-white text-ink antialiased;
+    @apply bg-ivory font-sans text-ink antialiased;
     overflow-x: clip;
   }
 
   h1,
-  h2 {
-    @apply font-bold tracking-tight;
+  h2,
+  h3 {
+    @apply font-display font-semibold;
     text-wrap: balance;
   }
 
+  h1 {
+    @apply text-[2.5rem] leading-[1.06] sm:text-6xl xl:text-[4.1rem];
+  }
+
   h2 {
-    @apply text-3xl leading-[1.1] sm:text-[2.6rem];
+    @apply text-3xl leading-[1.14] sm:text-[2.6rem];
+  }
+
+  h3 {
+    @apply text-xl;
   }
 
   :focus-visible {
-    outline: 3px solid #d9879a;
+    outline: 3px solid #b86f6f;
     outline-offset: 2px;
+    border-radius: 6px;
   }
 }
 
 @layer components {
   .wrap {
-    @apply mx-auto w-full max-w-content px-5 sm:px-8;
+    @apply mx-auto w-full max-w-[1120px] px-5 sm:px-8 lg:px-12;
   }
 
   .band {
-    @apply py-16 sm:py-24;
+    @apply py-12 sm:py-16;
+  }
+
+  .card {
+    @apply rounded-3xl border border-line bg-white/85 p-6 shadow-card sm:p-9;
+  }
+
+  .lede {
+    @apply max-w-2xl text-lg leading-relaxed text-muted;
   }
 
   .btn {
-    @apply inline-flex min-h-[48px] items-center justify-center rounded-lg px-5 py-2.5 text-base font-semibold transition-colors;
+    @apply inline-flex min-h-[48px] items-center justify-center rounded-full px-6 py-2.5 text-base font-semibold transition-colors;
+  }
+
+  .btn-main {
+    @apply btn bg-emerald text-white hover:bg-forest;
+  }
+
+  .btn-soft {
+    @apply btn border border-[#D9C3BC] bg-white hover:bg-blush;
+  }
+
+  .source {
+    @apply text-sm text-muted underline decoration-rose decoration-2 underline-offset-4 hover:text-ink;
+  }
+}
+
+/* The rose behind each page. --p runs from 0 at the top of the page to 1 at the
+   bottom, and each ring of petals opens during its own part of the scroll. */
+.bloom {
+  --p: 0;
+  --end: clamp(0, (var(--p) - 0.78) / 0.2, 1);
+  opacity: calc(0.2 + 0.8 * var(--end));
+  transform: translateY(calc((1 - var(--p)) * 52%));
+}
+
+@media (min-width: 1280px) {
+  .bloom {
+    opacity: calc(0.55 + 0.45 * var(--end));
+  }
+}
+
+.bloom .head {
+  transform: scale(calc(0.8 + 0.2 * var(--p)));
+}
+
+.bloom .ring {
+  --open: clamp(0, (var(--p) - var(--from, -1)) / 0.3, 1);
+  opacity: calc(var(--open) * 3);
+  transform: scale(calc(0.5 + 0.5 * var(--open))) rotate(calc((1 - var(--open)) * -45deg));
+}
+
+.bloom .ring-0 {
+  --from: 0.66;
+}
+
+.bloom .ring-1 {
+  --from: 0.42;
+}
+
+.bloom .ring-2 {
+  --from: 0.18;
+}
+
+@keyframes fall {
+  from {
+    transform: translate(0, 0) rotate(0);
+  }
+  to {
+    transform: translate(40px, 110vh) rotate(260deg);
   }
 }
 

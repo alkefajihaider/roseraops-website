@@ -1,7 +1,7 @@
 # RoseraOps website
 
-The marketing site for RoseraOps: AI that chases every material and submittal on
-a construction job and tells the project manager only what needs a decision.
+The marketing site for RoseraOps: AI that turns the spreadsheets, invoices and
+PDFs a project manager already has into one clear list of what needs a decision.
 
 It is a static Next.js 14 site (App Router, TypeScript, Tailwind CSS 3) with no
 backend.
@@ -28,10 +28,16 @@ that should go live on `main`.
 ## Editing
 
 - Site copy, the contact address and the sample data are in `lib/constants.ts`.
-- Colors are in `tailwind.config.ts`. Each section is a file in `components/`.
-- `public/demo/index.html` is the clickable demo, a single self-contained page.
-  The hero and the "materials checked" grid use the same made-up job, so change
+- The four pages are in `app/`, and shared parts are in `components/`.
+- Colors are in `tailwind.config.ts`.
+- The roses are drawn by code in `lib/rose.mjs`. Run `npm run flowers` after a
+  change to redraw `public/flowers/`. `components/Bloom.tsx` opens the rose behind
+  each page as the visitor scrolls.
+- `public/demo/index.html` is the clickable demo, a single page that borrows its roses
+  from `public/flowers/`.
+  The home page list and the "materials checked" grid use the same made-up job, so change
   them together.
 
 Keep the copy to what exists today. The demo uses made-up data and simple rules,
-not AI, and there are no customers yet.
+not AI. It can read Excel and CSV files, but not PDFs. There are no customers yet.
+Every statistic needs a link in `SOURCES`.
