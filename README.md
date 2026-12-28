@@ -6,6 +6,9 @@ PDFs a project manager already has into one clear list of what needs a decision.
 It is a static Next.js 14 site (App Router, TypeScript, Tailwind CSS 3) with no
 backend.
 
+RoseraOps is for every project manager. Construction is the main market, and the
+worked example across the site and demo.
+
 ## Local development
 
 ```bash
@@ -35,7 +38,7 @@ that should go live on `main`.
   each page as the visitor scrolls.
 - `public/demo/index.html` is the clickable demo, a single page that borrows its roses
   from `public/flowers/`.
-  The home page list and the "materials checked" grid use the same made-up job, so change
+  The home page list and the "materials checked" grid use the same made-up project, so change
   them together.
 
 Keep the copy to what exists today. The demo uses made-up data and simple rules,
