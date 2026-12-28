@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Inter, Playfair_Display } from 'next/font/google';
 import SideTabs from '@/components/SideTabs';
+import { COMPANY } from '@/lib/constants';
 import './globals.css';
 
 const display = Playfair_Display({ subsets: ['latin'], display: 'swap', variable: '--font-display' });
@@ -32,7 +33,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SideTabs />
         <div className="lg:pl-60">
           {children}
-          <footer className="wrap bg-ivory pb-24 pt-6 text-sm leading-relaxed text-muted lg:bg-transparent lg:pb-8">
+          <footer className="wrap bg-ivory pb-32 pt-10 text-sm text-muted lg:bg-transparent lg:pb-12">
+            <p className="mb-4 text-base">
+              Questions or ideas?{' '}
+              <a href={`mailto:${COMPANY.email}`} className="font-semibold text-ink underline decoration-rose decoration-2 underline-offset-4">
+                {COMPANY.email}
+              </a>
+            </p>
             <p className="max-w-xl">
               © {new Date().getFullYear()} RoseraOps. Companies, people and orders in the demo are made up. Product
               names belong to their owners, and RoseraOps is not affiliated with them.

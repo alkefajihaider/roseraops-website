@@ -1,5 +1,5 @@
 // Site copy and data. Keep claims to what exists today: a clickable demo with
-// made-up data, no customers, no live AI, no PDF reading, and nothing tested on a real job.
+// made-up data, no working app, no customers, no live AI, no PDF reading, and nothing tested on a real job.
 
 export const COMPANY = {
   name: 'RoseraOps',
@@ -11,9 +11,7 @@ export const COMPANY = {
 export const DEMO_URL = '/demo/index.html';
 
 export const MAILTO = `mailto:${COMPANY.email}?subject=${encodeURIComponent(
-  'Try RoseraOps on one job',
-)}&body=${encodeURIComponent(
-  'Company and trade:\nNumber of active jobs:\nHow you track materials, submittals and invoices today:\n',
+  'RoseraOps',
 )}`;
 
 export const PAGES = [
@@ -270,13 +268,13 @@ export const BELIEFS = [
     body: 'AI prepares the work. A person decides on dates, money and products, and approves what goes out.',
   },
   {
-    title: 'Grow one job at a time',
-    body: 'We would rather earn trust on one real job than promise to replace everything you use.',
+    title: 'Grow with care',
+    body: 'We would rather do a few things well than promise to replace everything you use.',
   },
 ];
 
 export const STAGE = [
   { label: 'Built', body: 'A clickable demo of the daily routine, using a made-up job.' },
-  { label: 'Now', body: 'Finding the first contractors to try it on one real job.' },
-  { label: 'Not yet', body: 'Customers, revenue or measured time savings. The first jobs will measure them.' },
+  { label: 'Now', body: 'Looking for funding and mentorship to build the first version.' },
+  { label: 'Not yet', body: 'A working app, customers, revenue or measured time savings.' },
 ];

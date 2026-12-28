@@ -4,11 +4,11 @@ import { FILES } from '@/lib/constants';
 export default function FilesToList() {
   return (
     <div className="card grid items-center gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,1fr)] md:gap-0">
-      <ul className="grid grid-cols-2 gap-2.5 md:grid-cols-1">
+      <ul className="grid grid-cols-2 gap-4 md:grid-cols-1">
         {FILES.map((f) => (
-          <li key={f.name} className="rounded-xl border border-line bg-ivory px-4 py-2.5 last:col-span-2 md:last:col-span-1">
+          <li key={f.name} className="rounded-xl border border-line bg-ivory px-4 py-4 last:col-span-2 md:last:col-span-1">
             <span className="block text-sm text-clay">{f.type}</span>
-            <span className="block font-semibold leading-tight">{f.name}</span>
+            <span className="block font-semibold leading-snug">{f.name}</span>
           </li>
         ))}
       </ul>
@@ -30,11 +30,11 @@ export default function FilesToList() {
         />
       </div>
 
-      <div className="rounded-2xl bg-emerald p-5 text-white">
+      <div className="rounded-2xl bg-emerald p-7 text-white">
         <p className="font-display text-2xl font-semibold leading-tight">Needs you today</p>
-        <ul className="mt-3">
+        <ul className="mt-5">
           {['Switchgear is 11 days late', 'Invoice bills 70 too many', 'Transfer switch not approved'].map((t) => (
-            <li key={t} className="border-t border-white/30 py-2.5 leading-snug">
+            <li key={t} className="border-t border-white/30 py-4 leading-normal">
               {t}
             </li>
           ))}

@@ -39,7 +39,7 @@ function Slider({
         step={step}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="h-11 w-full accent-[#985252]"
+        className="mt-2 h-11 w-full accent-[#985252]"
       />
     </div>
   );
@@ -53,8 +53,8 @@ export default function TimeEstimate() {
   const saved = Math.round((hours * people * share * WEEKS) / 100);
 
   return (
-    <div className="card grid gap-8 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:gap-14">
-      <div className="space-y-4">
+    <div className="card grid gap-12 xl:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] xl:gap-16">
+      <div className="space-y-9">
         <Slider
           id="hours"
           label="Hours a week each person spends finding and chasing"
@@ -77,10 +77,10 @@ export default function TimeEstimate() {
           onChange={setShare}
         />
       </div>
-      <div className="flex flex-col justify-center rounded-2xl bg-blush p-6" aria-live="polite">
+      <div className="flex flex-col justify-center rounded-2xl bg-blush p-7 sm:p-9" aria-live="polite">
         <p className="font-display text-6xl font-semibold text-clay">{saved.toLocaleString('en-US')}</p>
-        <p className="mt-1 text-lg font-semibold">hours a year back for your team</p>
-        <p className="mt-3 text-sm leading-relaxed text-muted">
+        <p className="mt-4 text-lg font-semibold">hours a year back for your team</p>
+        <p className="mt-5 text-sm text-muted">
           This is your estimate, over {WEEKS} working weeks. It is not a RoseraOps result.
         </p>
       </div>

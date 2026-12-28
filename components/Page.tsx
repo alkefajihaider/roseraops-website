@@ -37,7 +37,7 @@ export default function Page({
           <div className="lg:max-w-[52%] xl:max-w-[34rem]">
             {end}
             {next && (
-              <p className="mt-10 text-lg">
+              <p className="mt-14 text-lg">
                 Next:{' '}
                 <a
                   href={next.href}
