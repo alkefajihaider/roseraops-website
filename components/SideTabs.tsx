@@ -15,7 +15,7 @@ export default function SideTabs() {
         </a>
 
         <nav aria-label="Pages" className="hidden lg:mt-9 lg:block">
-          <ul className="space-y-1.5">
+          <ul className="space-y-3">
             {PAGES.map((p) => {
               const here = p.href === path;
               return (
@@ -23,7 +23,7 @@ export default function SideTabs() {
                   <a
                     href={p.href}
                     aria-current={here ? 'page' : undefined}
-                    className={`flex min-h-[52px] items-center gap-3 rounded-2xl px-3 text-[17px] font-medium transition-colors ${
+                    className={`flex min-h-[52px] items-center gap-3 rounded-2xl px-3 text-base font-medium transition-colors ${
                       here ? 'bg-white shadow-card' : 'text-muted hover:bg-blush hover:text-ink'
                     }`}
                   >
@@ -37,7 +37,7 @@ export default function SideTabs() {
         </nav>
 
         <div className="lg:mt-auto">
-          <a href={DEMO_URL} className="btn-main !min-h-[44px] !px-5 lg:w-full">
+          <a href={DEMO_URL} className="btn-main !min-h-[44px] !px-5 !py-2 !leading-snug lg:w-full">
             See the demo
           </a>
           <a href={`mailto:${COMPANY.email}`} className="mt-3 hidden text-center text-sm text-muted hover:text-ink lg:block">
@@ -58,7 +58,7 @@ export default function SideTabs() {
                 <a
                   href={p.href}
                   aria-current={here ? 'page' : undefined}
-                  className={`flex min-h-[64px] flex-col items-center justify-center text-[13px] ${
+                  className={`flex min-h-[70px] flex-col items-center justify-center text-sm leading-tight ${
                     here ? 'font-semibold' : 'text-muted'
                   }`}
                 >

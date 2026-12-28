@@ -33,8 +33,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SideTabs />
         <div className="lg:pl-60">
           {children}
-          <footer className="wrap bg-ivory pb-24 pt-6 text-sm leading-relaxed text-muted lg:bg-transparent lg:pb-8">
-            <p className="mb-2 text-base">
+          <footer className="wrap bg-ivory pb-32 pt-10 text-sm text-muted lg:bg-transparent lg:pb-12">
+            <p className="mb-4 text-base">
               Questions or ideas?{' '}
               <a href={`mailto:${COMPANY.email}`} className="font-semibold text-ink underline decoration-rose decoration-2 underline-offset-4">
                 {COMPANY.email}

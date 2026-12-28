@@ -13,7 +13,7 @@ export default function NeedsYou() {
 
   return (
     <div className="relative overflow-hidden rounded-3xl border border-line bg-white shadow-card">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4 border-b border-line px-5 py-3.5">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 border-b border-line px-6 py-5 sm:px-8">
         <p className="font-display text-xl font-semibold" aria-live="polite">
           {left ? `${left} ${left === 1 ? 'item needs' : 'items need'} you` : 'Nothing needs you'}
         </p>
@@ -21,7 +21,7 @@ export default function NeedsYou() {
       </div>
 
       <div className="grid md:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)]">
-        <ul className="border-b border-line p-2 md:border-b-0 md:border-r">
+        <ul className="border-b border-line space-y-2 p-3 md:border-b-0 md:border-r">
           {FLAGS.map((f) => {
             const done = approved.includes(f.id);
             return (
@@ -30,28 +30,28 @@ export default function NeedsYou() {
                   type="button"
                   aria-pressed={f.id === selected}
                   onClick={() => setSelected(f.id)}
-                  className={`w-full rounded-lg px-3 py-2.5 text-left transition-colors ${
+                  className={`w-full rounded-xl px-4 py-4 text-left transition-colors ${
                     f.id === selected ? 'bg-blush' : 'hover:bg-ivory'
                   }`}
                 >
-                  <span className="block font-semibold leading-snug">{f.name}</span>
-                  <span className={`block text-[15px] font-medium ${done ? 'text-emerald' : 'text-clay'}`}>
+                  <span className="block font-semibold">{f.name}</span>
+                  <span className={`mt-1 block font-medium ${done ? 'text-emerald' : 'text-clay'}`}>
                     {done ? 'Email approved' : f.problem}
                   </span>
-                  <span className="block text-sm text-muted">Needed {f.needed}</span>
+                  <span className="mt-1 block text-sm text-muted">Needed {f.needed}</span>
                 </button>
               </li>
             );
           })}
         </ul>
 
-        <div className="flex flex-col p-5 md:min-h-[25rem]">
-          <p className="text-[17px] font-semibold leading-snug">{flag.found}</p>
-          <p className="mt-1.5 text-sm text-muted">Source: {flag.source}</p>
-          <p className="mt-5 text-sm font-semibold">
+        <div className="flex flex-col p-6 sm:p-8 md:min-h-[25rem]">
+          <p className="text-lg font-semibold">{flag.found}</p>
+          <p className="mt-3 text-sm text-muted">Source: {flag.source}</p>
+          <p className="mt-8 text-sm font-semibold">
             Drafted email to {flag.who}, {flag.supplier}
           </p>
-          <p className="mb-4 mt-2 rounded-lg bg-ivory p-4 text-[15px] leading-relaxed">{flag.draft}</p>
+          <p className="mb-8 mt-3 rounded-xl bg-ivory p-5">{flag.draft}</p>
           <button
             type="button"
             onClick={() =>

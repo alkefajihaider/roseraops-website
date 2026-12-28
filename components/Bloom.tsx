@@ -33,7 +33,7 @@ export default function Bloom({ markup }: { markup: string }) {
     <div
       ref={ref}
       aria-hidden
-      className="bloom pointer-events-none fixed bottom-0 right-0 -z-10 h-[78svh] lg:h-[96vh]"
+      className="bloom pointer-events-none fixed bottom-24 right-0 -z-10 h-[78svh] lg:bottom-0 lg:h-[96vh]"
       dangerouslySetInnerHTML={{ __html: markup }}
     />
   );

@@ -23,10 +23,10 @@ export const metadata = pageMetadata(
 function List({ title, items }: { title: string; items: string[] }) {
   return (
     <div>
-      <h3 className="text-2xl">{title}</h3>
-      <ul className="mt-3">
+      <h3>{title}</h3>
+      <ul className="mt-5">
         {items.map((i) => (
-          <li key={i} className="border-t border-line py-3 text-[17px]">
+          <li key={i} className="border-t border-line py-5">
             {i}
           </li>
         ))}
@@ -45,11 +45,11 @@ export default function HowItHelps() {
       end={
         <>
           <h2>See a morning with RoseraOps</h2>
-          <p className="lede mt-4">
+          <p className="lede mt-6">
             The demo is a made-up electrical job. Open a flag, change the drafted email and approve it. Nothing is
             sent.
           </p>
-          <div className="mt-7 flex flex-wrap gap-3">
+          <div className="mt-10 flex flex-wrap gap-4">
             <a href={DEMO_URL} className="btn-main">
               See the demo
             </a>
@@ -60,9 +60,9 @@ export default function HowItHelps() {
         </>
       }
     >
-      <section className="wrap pb-12 pt-10 sm:pt-16">
+      <section className="wrap pb-16 pt-14 sm:pb-24 sm:pt-24">
         <h1 className="max-w-[11em]">Less chasing. More time to run the job.</h1>
-        <p className="lede mt-6 sm:text-xl">
+        <p className="lede mt-8 sm:text-xl">
           Project managers spend their days moving facts between files and asking people for updates. RoseraOps does
           that part and brings you the decisions.
         </p>
@@ -83,14 +83,14 @@ export default function HowItHelps() {
             </thead>
             <tbody className="block sm:table-row-group">
               {BEFORE_AFTER.map((r) => (
-                <tr key={r.today} className="block border-t border-line py-4 first:border-t-0 sm:table-row sm:first:border-t">
-                  <td className="block text-muted sm:table-cell sm:py-4 sm:pr-8 sm:align-top">
+                <tr key={r.today} className="block border-t border-line py-7 first:border-t-0 first:pt-0 last:pb-0 sm:table-row sm:first:border-t">
+                  <td className="block text-muted sm:table-cell sm:py-7 sm:pr-10 sm:align-top">
                     <span aria-hidden className="block text-sm font-semibold sm:hidden">
                       Today
                     </span>
                     {r.today}
                   </td>
-                  <td className="mt-2 block font-semibold sm:table-cell sm:py-4 sm:align-top">
+                  <td className="mt-4 block font-semibold sm:table-cell sm:py-7 sm:align-top">
                     <span aria-hidden className="block text-sm text-emerald sm:hidden">
                       With RoseraOps
                     </span>
@@ -105,7 +105,7 @@ export default function HowItHelps() {
 
       <section className="wrap band">
         <h2 className="max-w-2xl">What could your team get back?</h2>
-        <p className="lede mb-9 mt-4">
+        <p className="lede mb-12 mt-6">
           We have not measured time saved yet, so use your own numbers. The hours slider starts at the 5.5 a
           week found in the{' '}
           <a href="/research/" className="source !text-lg">
@@ -118,23 +118,23 @@ export default function HowItHelps() {
 
       <section className="wrap band">
         <h2 className="max-w-2xl">From a pile of files to a clear morning</h2>
-        <ol className="relative mt-10 grid gap-8 md:grid-cols-4 md:gap-6">
+        <ol className="relative mt-14 grid gap-12 xl:grid-cols-4 xl:gap-8">
           <span
             aria-hidden
-            className="absolute bottom-10 left-[43px] top-10 w-[3px] rounded bg-[#6F9A83] md:inset-x-16 md:bottom-auto md:left-16 md:top-[70px] md:h-[3px] md:w-auto"
+            className="absolute bottom-10 left-[43px] top-10 w-[3px] rounded bg-[#6F9A83] xl:inset-x-16 xl:bottom-auto xl:left-16 xl:top-[70px] xl:h-[3px] xl:w-auto"
           />
           {STEPS.map((s, i) => (
-            <li key={s.title} className="relative flex items-center gap-5 md:block">
+            <li key={s.title} className="relative flex items-center gap-6 xl:block">
               <img
                 src={`/flowers/bloom-${i + 1}.svg`}
                 alt=""
                 width={140}
                 height={140}
-                className="w-[88px] shrink-0 md:w-[140px]"
+                className="w-[88px] shrink-0 xl:w-[140px]"
               />
-              <div className="rounded-2xl bg-ivory/90 md:mt-3">
+              <div className="rounded-2xl bg-ivory/90 xl:mt-6">
                 <h3>{s.title}</h3>
-                <p className="mt-1 leading-relaxed text-muted">{s.body}</p>
+                <p className="mt-2 text-muted">{s.body}</p>
               </div>
             </li>
           ))}
@@ -144,20 +144,20 @@ export default function HowItHelps() {
       <section className="wrap band">
         <div className="card">
           <h2 className="max-w-2xl">
-            {SAMPLE_JOB.length} materials checked. {flagged} need a person.
+            {SAMPLE_JOB.length} materials checked. <span className="whitespace-nowrap">{flagged} need a person.</span>
           </h2>
-          <p className="lede mt-4">
+          <p className="lede mt-6">
             This is the made-up job in the demo. An open rose is on track. A bud needs a decision.
           </p>
-          <ul className="mt-8 grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-3 lg:grid-cols-4">
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3">
             {SAMPLE_JOB.map((m) => (
               <li
                 key={m.name}
-                className={`flex items-center gap-2.5 rounded-2xl p-2 ${m.flag ? 'bg-blush' : ''}`}
+                className={`items-center gap-4 rounded-2xl p-3.5 ${m.flag ? 'flex bg-blush' : 'hidden sm:flex'}`}
               >
                 <img src={m.flag ? '/flowers/bud.svg' : '/flowers/bloom-4.svg'} alt="" width={44} height={44} className="shrink-0" />
-                <span className="min-w-0 leading-tight">
-                  <span className="block text-[15px] font-medium">{m.name}</span>
+                <span className="min-w-0 leading-snug">
+                  <span className="block font-medium">{m.name}</span>
                   <span className={`text-sm ${m.flag ? 'font-semibold text-clay' : 'text-muted'}`}>
                     {m.flag ?? 'On track'}
                   </span>
@@ -165,13 +165,17 @@ export default function HowItHelps() {
               </li>
             ))}
           </ul>
+          <p className="mt-6 flex items-center gap-4 p-3.5 font-medium sm:hidden">
+            <img src="/flowers/bloom-4.svg" alt="" width={44} height={44} className="shrink-0" />
+            The other {SAMPLE_JOB.length - flagged} are on track
+          </p>
         </div>
       </section>
 
       <section className="wrap band">
         <div className="card">
           <h2 className="max-w-2xl">AI does the routine. You make the calls.</h2>
-          <div className="mt-8 grid gap-8 md:grid-cols-2 md:gap-14">
+          <div className="mt-12 grid gap-14 md:grid-cols-2 md:gap-16">
             <List title="AI handles" items={AI_HANDLES} />
             <List title="You decide" items={YOU_DECIDE} />
           </div>
@@ -180,7 +184,7 @@ export default function HowItHelps() {
 
       <section className="wrap band">
         <h2 className="max-w-2xl">Works from files, whatever your team uses</h2>
-        <p className="lede mb-9 mt-4">
+        <p className="lede mb-12 mt-6">
           Different jobs run on different platforms. Most of them can already export a file, so that is where
           RoseraOps starts. The demo can already read an Excel or CSV file in your browser, without uploading it. PDFs
           are planned, and there is no working app yet.
@@ -189,13 +193,13 @@ export default function HowItHelps() {
           <table className="w-full text-left">
             <thead>
               <tr className="text-muted">
-                <th scope="col" className="pb-3 pr-4 font-medium">
+                <th scope="col" className="pb-5 pr-4 font-medium">
                   Platform
                 </th>
-                <th scope="col" className="hidden pb-3 pr-4 font-medium sm:table-cell">
+                <th scope="col" className="hidden pb-5 pr-4 font-medium sm:table-cell">
                   What you would bring
                 </th>
-                <th scope="col" className="pb-3 font-medium">
+                <th scope="col" className="pb-5 font-medium">
                   File
                 </th>
               </tr>
@@ -203,7 +207,7 @@ export default function HowItHelps() {
             <tbody>
               {PLATFORMS.map((p) => (
                 <tr key={p.name} className="border-t border-line align-top">
-                  <th scope="row" className="py-3.5 pr-4 font-semibold">
+                  <th scope="row" className="py-6 pr-6 font-semibold">
                     {p.url ? (
                       <a href={p.url} target="_blank" rel="noopener noreferrer" className="underline decoration-rose decoration-2 underline-offset-4">
                         {p.name}
@@ -211,26 +215,26 @@ export default function HowItHelps() {
                     ) : (
                       p.name
                     )}
-                    <span className="block text-sm font-normal text-muted sm:hidden">{p.what}</span>
+                    <span className="mt-1 block text-sm font-normal text-muted sm:hidden">{p.what}</span>
                   </th>
-                  <td className="hidden py-3.5 pr-4 sm:table-cell">{p.what}</td>
-                  <td className="py-3.5">{p.formats}</td>
+                  <td className="hidden py-6 pr-6 sm:table-cell">{p.what}</td>
+                  <td className="py-6">{p.formats}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-          <p className="mt-5 text-sm text-muted">Links go to each company’s own export instructions.</p>
+          <p className="mt-8 text-sm text-muted">Links go to each company’s own export instructions.</p>
         </div>
       </section>
 
       <section className="wrap band">
         <h2 className="max-w-2xl">Planned next</h2>
-        <p className="lede mt-4">Once every item is in one place, the same record can check more of the job.</p>
-        <ul className="mt-8 grid gap-4 md:grid-cols-3">
+        <p className="lede mt-6">Once every item is in one place, the same record can check more of the job.</p>
+        <ul className="mt-12 grid gap-6 xl:grid-cols-3">
           {NEXT_UP.map((n) => (
-            <li key={n.title} className="rounded-3xl border border-line bg-white/85 p-6">
-              <h3 className="text-2xl">{n.title}</h3>
-              <p className="mt-1.5 leading-relaxed text-muted">{n.body}</p>
+            <li key={n.title} className="rounded-3xl border border-line bg-white p-7 sm:p-9">
+              <h3>{n.title}</h3>
+              <p className="mt-3 text-muted">{n.body}</p>
             </li>
           ))}
         </ul>
