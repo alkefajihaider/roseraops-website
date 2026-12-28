@@ -17,7 +17,7 @@ export default function NeedsYou() {
         <p className="font-display text-xl font-semibold" aria-live="polite">
           {left ? `${left} ${left === 1 ? 'item needs' : 'items need'} you` : 'Nothing needs you'}
         </p>
-        <p className="text-sm text-muted">Sample job, made-up data</p>
+        <p className="text-sm text-muted">Sample construction project, made-up data</p>
       </div>
 
       <div className="grid md:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)]">

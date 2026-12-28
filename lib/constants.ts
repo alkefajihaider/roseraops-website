@@ -1,5 +1,6 @@
 // Site copy and data. Keep claims to what exists today: a clickable demo with
-// made-up data, no working app, no customers, no live AI, no PDF reading, and nothing tested on a real job.
+// made-up data, no app open to the public, no customers, and nothing tested on a real project.
+// RoseraOps is for every project manager. Construction is the main market and the worked example.
 
 export const COMPANY = {
   name: 'RoseraOps',
@@ -22,11 +23,19 @@ export const PAGES = [
 ];
 
 export const FILES = [
-  { type: 'Excel', name: 'Material tracker' },
+  { type: 'Excel', name: 'Project tracker' },
   { type: 'SAP export', name: 'Purchase orders' },
   { type: 'PDF', name: 'Supplier invoice' },
   { type: 'PDF', name: 'Packing slip' },
-  { type: 'CSV', name: 'Submittal log' },
+  { type: 'CSV', name: 'Approval log' },
+];
+
+// Who RoseraOps is for. Construction leads, because it is the main market.
+export const FIELDS = [
+  { name: 'Manufacturing', chase: 'Parts, suppliers and inspection dates' },
+  { name: 'IT and software', chase: 'Vendors, licenses and sign-offs' },
+  { name: 'Healthcare and facilities', chase: 'Equipment, contractors and inspections' },
+  { name: 'Events and marketing', chase: 'Venues, vendors and client approvals' },
 ];
 
 export type Flag = {
@@ -41,7 +50,7 @@ export type Flag = {
   draft: string;
 };
 
-// The same made-up job as the demo in public/demo/index.html.
+// The same made-up construction project as the demo in public/demo/index.html.
 export const FLAGS: Flag[] = [
   {
     id: 'jbox',
@@ -95,7 +104,7 @@ export const FLAGS: Flag[] = [
 
 export const BEFORE_AFTER = [
   {
-    today: 'Export purchasing data and filter it line by line',
+    today: 'Export the tracker and filter it line by line',
     after: 'Drop in the file and see late, missing and short items',
   },
   {
@@ -103,8 +112,8 @@ export const BEFORE_AFTER = [
     after: 'See only the invoices that do not match what arrived',
   },
   {
-    today: 'Keep a second submittal log, because "Open" does not say who must act',
-    after: 'See who has each submittal, and for how long',
+    today: 'Keep a second approval log, because "Open" does not say who must act',
+    after: 'See who has each approval, and for how long',
   },
   {
     today: 'Write a separate email to everyone holding something up',
@@ -116,7 +125,7 @@ export const BEFORE_AFTER = [
   },
 ];
 
-// Every material on the sample job, with the reason where one is flagged.
+// Every material on the sample project, with the reason where one is flagged.
 export const SAMPLE_JOB: { name: string; flag?: string }[] = [
   { name: 'Grounding kit' },
   { name: 'Conduit, 2 inch' },
@@ -146,8 +155,8 @@ export const SAMPLE_JOB: { name: string; flag?: string }[] = [
 
 export const STEPS = [
   { title: 'Drop in your files', body: 'Spreadsheets, SAP exports, invoices, packing slips and logs.' },
-  { title: 'It connects them', body: 'By item, order and submittal number. It asks when something does not match.' },
-  { title: 'It checks the job', body: 'Dates, quantities, approvals and amounts, against the day each item is needed.' },
+  { title: 'It connects them', body: 'By item, order and document number. It asks when something does not match.' },
+  { title: 'It checks the project', body: 'Dates, quantities, approvals and amounts, against the day each item is needed.' },
   { title: 'You make the calls', body: 'One short list, each item with its source and a drafted email.' },
 ];
 
@@ -165,8 +174,36 @@ export const YOU_DECIDE = [
   'Anything the AI is unsure about',
 ];
 
-// Published by each company, checked December 26, 2026.
-export const PLATFORMS = [
+// Published by each company, checked December 26 and 28, 2026.
+export const GENERAL_PLATFORMS = [
+  {
+    name: 'Microsoft Planner',
+    what: 'Tasks and dates',
+    formats: 'Excel',
+    url: 'https://support.microsoft.com/en-us/planner/export-a-plan-to-excel',
+  },
+  {
+    name: 'Smartsheet',
+    what: 'Project sheets',
+    formats: 'Excel, PDF',
+    url: 'https://help.smartsheet.com/articles/770623-exporting-sheets-reports-from-smartsheet',
+  },
+  {
+    name: 'Jira',
+    what: 'Work items',
+    formats: 'Excel, CSV',
+    url: 'https://support.atlassian.com/jira-software-cloud/docs/export-search-results/',
+  },
+  {
+    name: 'Asana',
+    what: 'Tasks and dates',
+    formats: 'CSV',
+    url: 'https://help.asana.com/s/article/project-importing-and-exporting?language=en_US',
+  },
+  { name: 'SAP', what: 'Purchase orders and invoices', formats: 'Spreadsheet, PDF' },
+];
+
+export const CONSTRUCTION_PLATFORMS = [
   {
     name: 'Procore',
     what: 'Submittals',
@@ -197,16 +234,35 @@ export const PLATFORMS = [
     formats: 'Excel',
     url: 'https://docs.oracle.com/en/industries/construction-engineering/primavera-submittal-exchange/design-user-guide/exportinglogdata.html',
   },
-  { name: 'SAP', what: 'Purchase orders and invoices', formats: 'Spreadsheet, PDF' },
 ];
 
 export const NEXT_UP = [
   { title: 'Cost', body: 'Track quotes, change orders and budget against what was bought.' },
   { title: 'Contracts', body: 'List deadlines and duties, and flag notice dates before they pass.' },
-  { title: 'Drawings', body: 'Compare revisions, and flag changes that affect something already ordered.' },
+  { title: 'Drawings', body: 'For construction: compare revisions, and flag changes that affect something already ordered.' },
 ];
 
 export const SOURCES = {
+  wellingtone: {
+    label: 'Wellingtone, State of Project Management 2026',
+    url: 'https://pmworldlibrary.net/wp-content/uploads/2026/03/260316-Wellingtone-state-of-PM-2026-press-release.pdf',
+  },
+  asana: {
+    label: 'Asana, survey of over 10,000 knowledge workers',
+    url: 'https://asana.com/resources/why-work-about-work-is-bad',
+  },
+  smartsheet: {
+    label: 'Smartsheet, 2025, more than 650 professionals',
+    url: 'https://www.smartsheet.com/content/hidden-cost-of-spreadsheets-report',
+  },
+  pmi: {
+    label: 'Project Management Institute, 2025',
+    url: 'https://www.pmi.org/about/press-media/2025/shortage-of-project-talent-endangers-global-growth',
+  },
+  blsProject: {
+    label: 'U.S. Bureau of Labor Statistics, 2025',
+    url: 'https://www.bls.gov/ooh/business-and-financial/project-management-specialists.htm',
+  },
   fmi: {
     label: 'PlanGrid and FMI, 2018, 599 construction leaders',
     url: 'https://www.autodesk.com/blogs/construction/survey-plangrid-fmi/',
@@ -274,7 +330,7 @@ export const BELIEFS = [
 ];
 
 export const STAGE = [
-  { label: 'Built', body: 'A clickable demo of the daily routine, using a made-up job.' },
-  { label: 'Now', body: 'Looking for funding and mentorship to build the first version.' },
-  { label: 'Not yet', body: 'A working app, customers, revenue or measured time savings.' },
+  { label: 'Built', body: 'A clickable demo of the daily routine, using a made-up construction project.' },
+  { label: 'Now', body: 'Looking for funding and mentorship to take the idea further, starting with construction.' },
+  { label: 'Not yet', body: 'An app open to the public, customers, revenue or measured time savings.' },
 ];

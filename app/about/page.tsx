@@ -5,7 +5,7 @@ import { pageMetadata } from '@/lib/metadata';
 export const metadata = pageMetadata(
   '/about/',
   'About us | RoseraOps',
-  'Why RoseraOps exists, what we believe about AI and people in construction, and who is building it.',
+  'Why RoseraOps exists, what we believe about AI and people in project management, and who is building it.',
   '/og-about.png',
 );
 
@@ -18,7 +18,7 @@ export default function About() {
         <>
           <h2>Talk to us</h2>
           <p className="lede mt-6">
-            If you manage construction jobs, invest in early companies or run an accelerator, we would like to hear
+            If you manage projects, invest in early companies or run an accelerator, we would like to hear
             from you.
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-5">
@@ -35,8 +35,9 @@ export default function About() {
       <section className="wrap pb-16 pt-14 sm:pb-24 sm:pt-24">
         <h1 className="max-w-[11em]">Good work blooms when the busywork is pruned.</h1>
         <p className="lede mt-8 sm:text-xl">
-          A rose needs strong roots, a clear structure and regular pruning. So does a construction job. That is where
-          our name comes from: the rose, and operations.
+          A rose needs strong roots, a clear structure and regular pruning. So does a project. That is where
+          our name comes from: the rose, and operations. We are building for every project manager, starting with
+          construction.
         </p>
       </section>
 
