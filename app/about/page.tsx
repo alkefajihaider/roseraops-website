@@ -5,7 +5,8 @@ import { pageMetadata } from '@/lib/metadata';
 export const metadata = pageMetadata(
   '/about/',
   'About us | RoseraOps',
-  'Why RoseraOps exists, what we believe about AI and people, and who is building it.',
+  'Why RoseraOps exists, what we believe about AI and people in construction, and who is building it.',
+  '/og-about.png',
 );
 
 export default function About() {

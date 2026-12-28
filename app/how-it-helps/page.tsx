@@ -15,8 +15,9 @@ import { pageMetadata } from '@/lib/metadata';
 
 export const metadata = pageMetadata(
   '/how-it-helps/',
-  'How RoseraOps helps project managers save time',
-  'RoseraOps reads spreadsheets, invoices and PDFs, checks every date and quantity, and drafts the follow-ups.',
+  'How AI could save construction project managers time | RoseraOps',
+  'How RoseraOps would check material deliveries, submittals and invoices from Excel, SAP and PDF files, and draft the follow-up emails.',
+  '/og-how-it-helps.png',
 );
 
 function List({ title, items }: { title: string; items: string[] }) {
@@ -53,7 +54,7 @@ export default function HowItHelps() {
               See the demo
             </a>
             <a href={MAILTO} className="btn-soft">
-              Try it on one job
+              Contact us
             </a>
           </div>
         </>
@@ -105,8 +106,8 @@ export default function HowItHelps() {
       <section className="wrap band">
         <h2 className="max-w-2xl">What could your team get back?</h2>
         <p className="lede mb-9 mt-4">
-          We have not measured time saved yet. The first jobs will record hours before and after. Until then, use your
-          own numbers. The sliders start at the 5.5 hours a week found in the{' '}
+          We have not measured time saved yet, so use your own numbers. The hours slider starts at the 5.5 a
+          week found in the{' '}
           <a href="/research/" className="source !text-lg">
             2018 survey
           </a>
@@ -182,7 +183,7 @@ export default function HowItHelps() {
         <p className="lede mb-9 mt-4">
           Different jobs run on different platforms. Most of them can already export a file, so that is where
           RoseraOps starts. The demo can already read an Excel or CSV file in your browser, without uploading it. PDFs
-          are planned, and nothing has been tested on a real job yet.
+          are planned, and there is no working app yet.
         </p>
         <div className="card">
           <table className="w-full text-left">

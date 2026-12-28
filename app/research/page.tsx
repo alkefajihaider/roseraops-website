@@ -5,8 +5,9 @@ import { pageMetadata } from '@/lib/metadata';
 
 export const metadata = pageMetadata(
   '/research/',
-  'Market research | RoseraOps',
-  'Studies on how contractors track work today, what late materials cost them, and the size of the market.',
+  'Construction project tracking statistics and research | RoseraOps',
+  'Sourced figures on hours lost to searching for project data, change order delays, spreadsheet use and equipment lead times in construction.',
+  '/og-research.png',
 );
 
 /** One bar out of 100%, with the value printed beside it. */
@@ -59,7 +60,7 @@ export default function Research() {
             They show the problem is real. They do not show that RoseraOps fixes it or that contractors will pay for
             it. The PlanGrid, Procore and Clearstory studies also come from companies that sell construction software.
           </p>
-          <p className="lede mt-4">The next step is to interview project managers and run one real job.</p>
+          <p className="lede mt-4">The next step is to interview project managers.</p>
           <a href={MAILTO} className="btn-main mt-7">
             Share how you do it today
           </a>

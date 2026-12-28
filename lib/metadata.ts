@@ -1,10 +1,9 @@
 import type { Metadata } from 'next';
 
-const images = [
-  { url: '/og.png', width: 1200, height: 630, alt: 'Know what is holding up your job, and who to call.' },
-];
+/** Search listing and link preview for one page. `image` is a 1200 by 630 file in public/. */
+export function pageMetadata(path: string, title: string, description: string, image: string): Metadata {
+  const images = [{ url: image, width: 1200, height: 630, alt: title }];
 
-export function pageMetadata(path: string, title: string, description: string): Metadata {
   return {
     title,
     description,
